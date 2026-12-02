@@ -79,10 +79,10 @@ export function MarkedText({ text }: { text: string }) {
         parts.push(
             <Icon
                 key={at}
-                size={24}
+                size={22}
                 color={INKS[ink++ % INKS.length]}
                 aria-hidden="true"
-                className="mx-0.5 inline-block -translate-y-[2.5px] align-middle"
+                className="mx-0.5 inline-block -translate-y-px align-middle"
             />,
         )
         last = at + match[0].length
