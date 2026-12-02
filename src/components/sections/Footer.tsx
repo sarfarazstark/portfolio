@@ -58,7 +58,6 @@ const Footer = ({ footer }: { footer: FooterType }) => {
                             href={`mailto:${email}`}
                             icon={<Mail />}
                             variant="white"
-                            size="lg"
                         >
                             Send an email
                         </RollPill>
