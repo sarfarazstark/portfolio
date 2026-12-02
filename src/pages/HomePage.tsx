@@ -34,7 +34,7 @@ export default function HomePage() {
                 <section
                     id="train"
                     aria-hidden="true"
-                    className="relative isolate aspect-[366/211] overflow-hidden sm:aspect-[836/132]"
+                    className="relative isolate aspect-366/211 overflow-hidden sm:aspect-836/132"
                 >
                     <video
                         src="/viaduct-steam-train.mp4"
