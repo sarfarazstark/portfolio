@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { SectionHeader } from '@/components/ui/sheet'
+import { MarkedText } from '@/components/ui/MarkedText'
 
 /**
  * Prose block above Connect: the long-form intro that data always had.
@@ -17,7 +18,7 @@ const About = ({ about }: { about: string }) => (
             className="hl px-4 py-5 sm:px-6.5"
         >
             <p className="prose-body max-w-[68ch] text-sm text-muted-2">
-                {about}
+                <MarkedText text={about} />
             </p>
         </motion.div>
     </section>
