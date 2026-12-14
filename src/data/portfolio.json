@@ -43,80 +43,38 @@
             "logo": "/wbut.webp"
         }
     ],
-    "skills": [
-        {
-            "name": "Next.js",
-            "icon": "nextjs"
-        },
-        {
-            "name": "React.js",
-            "icon": "react"
-        },
-        {
-            "name": "Node.js",
-            "icon": "nodejs"
-        },
-        {
-            "name": "Laravel",
-            "icon": "laravel"
-        },
-        {
-            "name": "React Native",
-            "icon": "react"
-        },
-        {
-            "name": "Tailwind CSS",
-            "icon": "tailwindcss"
-        },
-        {
-            "name": "PostgreSQL",
-            "icon": "postgresql"
-        },
-        {
-            "name": "MongoDB",
-            "icon": "mongodb"
-        },
-        {
-            "name": "Docker",
-            "icon": "docker"
-        },
-        {
-            "name": "TypeScript",
-            "icon": "typescript"
-        },
-        {
-            "name": "JavaScript",
-            "icon": "javascript"
-        },
-        {
-            "name": "PHP",
-            "icon": "php"
-        },
-        {
-            "name": "SQL",
-            "icon": "mysql"
-        },
-        {
-            "name": "InertiaJS",
-            "icon": "inertiajs"
-        },
-        {
-            "name": "Electron",
-            "icon": "electron"
-        },
-        {
-            "name": "SQLite",
-            "icon": "sqlite"
-        },
-        {
-            "name": "Git",
-            "icon": "git"
-        },
-        {
-            "name": "Figma",
-            "icon": "figma"
-        }
-    ],
+    "skills": {
+        "Languages": [
+            { "name": "TypeScript", "icon": "typescript" },
+            { "name": "JavaScript", "icon": "javascript" },
+            { "name": "PHP", "icon": "php" },
+            { "name": "SQL", "icon": "mysql" }
+        ],
+        "Frontend": [
+            { "name": "Next.js", "icon": "nextjs" },
+            { "name": "React.js", "icon": "react" },
+            { "name": "Tailwind CSS", "icon": "tailwindcss" },
+            { "name": "InertiaJS", "icon": "inertiajs" }
+        ],
+        "Backend": [
+            { "name": "Node.js", "icon": "nodejs" },
+            { "name": "Laravel", "icon": "laravel" }
+        ],
+        "Mobile & Desktop": [
+            { "name": "React Native", "icon": "react" },
+            { "name": "Electron", "icon": "electron" }
+        ],
+        "Databases": [
+            { "name": "PostgreSQL", "icon": "postgresql" },
+            { "name": "MongoDB", "icon": "mongodb" },
+            { "name": "SQLite", "icon": "sqlite" }
+        ],
+        "Tools": [
+            { "name": "Docker", "icon": "docker" },
+            { "name": "Git", "icon": "git" },
+            { "name": "Figma", "icon": "figma" }
+        ]
+    },
     "projects": [
         {
             "id": "1",

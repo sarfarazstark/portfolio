@@ -59,7 +59,7 @@ export interface PortfolioData {
     about: string
     experience: Experience[]
     education: Education[]
-    skills: Skill[]
+    skills: Record<string, Skill[]>
     projects: Project[]
     footer: Footer
 }
