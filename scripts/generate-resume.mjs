@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const browser = await chromium.launch()
@@ -14,12 +15,15 @@ try {
     await page.locator('#resume h1').waitFor()
     await page.evaluate(() => document.fonts.ready)
     assert(await page.locator('.print-btn').isHidden(), 'Missing print styles')
-    await page.pdf({
-        path: 'public/resume.pdf',
+    const pdf = await page.pdf({
         format: 'A4',
         printBackground: true,
         tagged: true,
     })
+    // Chromium writes one uncompressed /Page dictionary per printed sheet.
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)
+    assert(pages?.length === 1, 'Resume must fit on one A4 page. Shorten the content before exporting.')
+    await writeFile('public/resume.pdf', pdf)
 } finally {
     await browser.close()
 }
