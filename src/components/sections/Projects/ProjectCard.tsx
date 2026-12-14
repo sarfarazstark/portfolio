@@ -11,22 +11,25 @@ import { Chip } from '@/components/ui/sheet'
 const ProjectCard = ({
     project,
     flip = false,
+    revealOnScroll = true,
 }: {
     project: Project
     flip?: boolean
+    revealOnScroll?: boolean
 }) => (
     <motion.article
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={revealOnScroll ? { opacity: 0, y: 18 } : false}
+        whileInView={revealOnScroll ? { opacity: 1, y: 0 } : undefined}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="hl grid grid-cols-1 md:grid-cols-[1fr_1fr] min-h-76"
+        // Let the list finish moving vertically before swapping sides.
+        className="hl grid min-h-76 grid-cols-1 md:grid-cols-2 md:motion-safe:*:transition-transform md:motion-safe:*:delay-200 md:motion-safe:*:duration-300 md:motion-safe:*:ease-in-out"
     >
         {/* Image fills its half edge to edge: no padding, no inner frame. */}
         <div
             className={cn(
-                'group relative overflow-hidden bg-surface-2 lg:min-h-76 aspect-4/3 md:aspect-auto',
-                flip ? 'md:order-2' : 'md:order-1',
+                'group relative z-1 overflow-hidden bg-surface-2 lg:min-h-76 aspect-4/3 md:aspect-auto',
+                flip && 'md:translate-x-full',
             )}
         >
             <img
@@ -48,7 +51,7 @@ const ProjectCard = ({
         <div
             className={cn(
                 'flex flex-col justify-center px-4 py-5 sm:px-6 md:py-6',
-                flip ? 'md:order-1' : 'md:order-2',
+                flip && 'md:-translate-x-full',
             )}
         >
             <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">

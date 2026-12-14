@@ -1,5 +1,5 @@
 import { useMemo, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import portfolioData from '@/data/portfolio.json'
@@ -20,6 +20,7 @@ export default function ProjectsPage() {
     })
 
     const navigate = useNavigate()
+    const reduceMotion = useReducedMotion()
     const { selectedTags, resetFilters } = useProjectFilter()
 
     useEffect(() => {
@@ -66,13 +67,13 @@ export default function ProjectsPage() {
                     {filteredProjects.map((project, i) => (
                         <motion.div
                             key={project.id}
-                            layout
-                            initial={{ opacity: 0, scale: 0.97 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.97 }}
-                            transition={{ duration: 0.25 }}
+                            layout={reduceMotion ? false : 'position'}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.16, ease: 'easeOut' }}
                         >
-                            <ProjectCard project={project} flip={i % 2 === 1} />
+                            <ProjectCard project={project} flip={i % 2 === 1} revealOnScroll={false} />
                         </motion.div>
                     ))}
                 </AnimatePresence>
