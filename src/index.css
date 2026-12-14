@@ -45,6 +45,7 @@
     --color-foreground: var(--foreground);
     --color-card: var(--card);
     --color-muted: var(--muted);
+    --color-button: var(--card);
     --color-muted-foreground: var(--muted-foreground);
     --color-muted-2: var(--muted-2);
     --color-muted-3: var(--muted-3);
@@ -160,7 +161,7 @@ body {
  * the `shadow-*` utility in the shared base classes.
  */
 .btn-bevel {
-    background: var(--card);
+    @apply bg-button;
     box-shadow: var(--bevel-inset), 0 0 0 1px var(--bevel-ring), var(--bevel-depth);
 }
 

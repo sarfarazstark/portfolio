@@ -1,5 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import type { MotionValue } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
     Home,
     Briefcase,
@@ -9,28 +8,20 @@ import {
     Mail,
     Sun,
     Moon,
-    Volume2,
     VolumeX,
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-import { useRef, useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { useTheme } from '@/hooks/useTheme'
 import { useSound } from '@/hooks/use-sound'
 import { useSoundSettings } from '@/hooks/useSoundSettings'
 import { click001Sound } from '@/lib/click-001'
 import { toggle001Sound } from '@/lib/toggle-001'
-import type { SoundAsset } from '@/lib/sound-types'
 import { cn } from '@/lib/utils'
 import { useWebHaptics } from 'web-haptics/react'
 
-interface DockItem {
-    icon: LucideIcon
-    label?: string
-    href: string
-    onClick?: (e?: React.MouseEvent) => void
-    sound?: SoundAsset
-}
+const spring = { type: 'spring', stiffness: 430, damping: 29 } as const
+const target =
+    'relative grid h-11 w-full place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:outline-none'
 
 /**
  * Both the nav order and the scroll spy read this list, so reordering the
@@ -47,24 +38,19 @@ const SECTIONS = [
 ] as const
 
 export default function Dock() {
-    const mouseX = useMotionValue(Infinity)
     const { theme, toggleTheme } = useTheme()
-    const { pathname } = useLocation()
-    const navigate = useNavigate()
     const [activeSection, setActiveSection] = useState<string>('home')
-    const [isMobile, setIsMobile] = useState(false)
+    const reduce = useReducedMotion()
+    const [hover, setHover] = useState(-1)
+    const [focus, setFocus] = useState(-1)
+    const current = focus >= 0 ? focus : hover
+    const { trigger } = useWebHaptics()
+    const [play] = useSound(click001Sound, { interrupt: true })
 
     const soundEnabled = useSoundSettings((s) => s.soundEnabled)
     const toggleSound = useSoundSettings((s) => s.toggleSound)
 
     const [playToggle] = useSound(toggle001Sound, { interrupt: true })
-
-    useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 640)
-        checkMobile()
-        window.addEventListener('resize', checkMobile)
-        return () => window.removeEventListener('resize', checkMobile)
-    }, [])
 
     useEffect(() => {
         const handleScroll = () => {
@@ -106,193 +92,173 @@ export default function Dock() {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
-    const navItems: DockItem[] = SECTIONS.map((item) => ({
-        ...item,
-        onClick: (e?: React.MouseEvent) => {
-            if (pathname !== '/') {
-                e?.preventDefault()
-                navigate('/' + item.href)
-            }
-        },
-    }))
-
-    const themeItem: DockItem = {
-        icon: theme === 'light' ? Moon : Sun,
-        label: 'Theme',
-        href: '#',
-        onClick: (e) => {
-            e?.preventDefault()
-            playToggle()
-            toggleTheme()
-        },
-    }
-
-    const soundItem: DockItem = {
-        icon: soundEnabled ? Volume2 : VolumeX,
-        label: soundEnabled ? 'Mute sound' : 'Unmute sound',
-        href: '#',
-        onClick: (e) => {
-            e?.preventDefault()
-            if (soundEnabled) playToggle()
-            toggleSound()
-        },
-    }
-
-    return (
-        <motion.div
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50"
-        >
-            <nav
-                onMouseMove={(e) => mouseX.set(e.pageX)}
-                onMouseLeave={() => mouseX.set(Infinity)}
-                className="mx-auto flex h-14 sm:h-16 max-w-[calc(100vw-1.5rem)] items-end gap-1.5 sm:gap-4 rounded-4xl bg-background/80 px-2.5 pb-2.5 ring-1 ring-border shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] sm:px-4 sm:pb-3 backdrop-blur-md"
-                role="navigation"
-                aria-label="Main navigation"
-            >
-                {navItems.map((item) => (
-                    <IconContainer
-                        mouseX={mouseX}
-                        key={item.label}
-                        active={activeSection === item.href.replace('#', '')}
-                        isMobile={isMobile}
-                        {...item}
-                    />
-                ))}
-                <div className="mb-1 h-6 w-px bg-border sm:h-8" />
-                {/* Reference groups the two toggles in one capsule with a
-                    divider, so they read as a single control cluster. */}
-                <div className="flex items-center gap-1 rounded-full bg-muted p-1 ring-1 ring-border-2">
-                    <IconContainer
-                        mouseX={mouseX}
-                        key={soundItem.label}
-                        active={false}
-                        isMobile={isMobile}
-                        staticSize
-                        {...soundItem}
-                    />
-                    <div className="h-5 w-px bg-border sm:h-6" />
-                    <IconContainer
-                        mouseX={mouseX}
-                        key={themeItem.label}
-                        active={false}
-                        isMobile={isMobile}
-                        staticSize
-                        {...themeItem}
-                    />
-                </div>
-            </nav>
-        </motion.div>
-    )
-}
-
-function IconContainer({
-    mouseX,
-    icon: Icon,
-    label,
-    href,
-    onClick,
-    active,
-    isMobile = false,
-    staticSize = false,
-}: DockItem & {
-    mouseX: MotionValue<number>
-    active: boolean
-    isMobile?: boolean
-    /** Controls keep a fixed size; only nav items magnify. */
-    staticSize?: boolean
-}) {
-    const ref = useRef<HTMLAnchorElement>(null)
-
-    const distance = useTransform(mouseX, (val: number) => {
-        const bounds = ref.current?.getBoundingClientRect() ?? {
-            x: 0,
-            width: 0,
+    function interaction(index: number, label: string) {
+        return {
+            'aria-label': label,
+            onPointerEnter: (e: React.PointerEvent) => {
+                if (e.pointerType === 'mouse') setHover(index)
+            },
+            onFocus: (e: React.FocusEvent) => {
+                if (e.currentTarget.matches(':focus-visible')) setFocus(index)
+            },
+            onBlur: () => setFocus(-1),
+            whileTap: reduce ? undefined : { scale: 0.91 },
+            transition: spring,
+            className: target,
         }
-        return val - bounds.x - bounds.width / 2
-    })
+    }
 
-    // Controls are deliberately smaller so the pill wrapping them stays no
-    // taller than a nav item; anything bigger lifts its top past the nav edge.
-    const minSize = staticSize ? (isMobile ? 28 : 32) : isMobile ? 36 : 40
-    // Nav is h-14/h-16 with items-end, so magnification may only use the
-    // space left after the bottom padding; bigger applied sizes burst out.
-    const maxSize = staticSize ? minSize : isMobile ? 44 : 52
-
-    const widthTransform = useTransform(
-        distance,
-        [-150, 0, 150],
-        [minSize, maxSize, minSize],
-    )
-    const heightTransform = useTransform(
-        distance,
-        [-150, 0, 150],
-        [minSize, maxSize, minSize],
-    )
-
-    const width = useSpring(widthTransform, {
-        mass: 0.1,
-        stiffness: 150,
-        damping: 12,
-    })
-    const height = useSpring(heightTransform, {
-        mass: 0.1,
-        stiffness: 150,
-        damping: 12,
-    })
-
-    const [play] = useSound(click001Sound, { interrupt: true })
-    const { trigger } = useWebHaptics()
-
-    return (
-        <motion.a
-            href={href}
-            onClick={(e) => {
-                play()
-                if (isMobile) {
-                    trigger('success')
-                }
-                onClick?.(e)
-            }}
-            onMouseEnter={() => {
-                if (!isMobile) {
-                    play()
-                }
-                if (isMobile) {
-                    trigger(10)
-                }
-            }}
-            style={{ width, height }}
-            ref={ref}
-            aria-label={label}
-            className={cn(
-                'group relative flex items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2',
-                active
-                    ? 'bg-foreground'
-                    : 'bg-muted hover:bg-muted-foreground/10',
-            )}
-        >
-            {label && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 scale-0 rounded bg-foreground px-2 py-1 text-[10px] text-background opacity-0 transition-all group-hover:scale-100 group-hover:opacity-100 pointer-events-none">
-                    {label}
-                </span>
-            )}
-            <Icon
-                className={cn(
-                    'h-1/2 w-1/2 transition-colors',
-                    active
-                        ? 'text-background'
-                        : 'text-muted-foreground group-hover:text-foreground',
-                )}
-            />
-            {active && (
+    function tooltip(index: number, text: string) {
+        return (
+            current === index && (
                 <motion.span
-                    layoutId="active-pill"
-                    className="absolute -bottom-1 h-1 w-1 rounded-full bg-foreground"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-            )}
-        </motion.a>
+                    aria-hidden="true"
+                    layoutId={reduce ? undefined : 'dock-label'}
+                    initial={reduce ? false : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.14 }}
+                    className="pointer-events-none absolute -top-11 w-max rounded-md bg-foreground px-2 py-1 text-xs text-background"
+                >
+                    {text}
+                </motion.span>
+            )
+        )
+    }
+
+    const dark = theme === 'dark'
+    return (
+        <motion.nav
+            aria-label="Main navigation"
+            initial={reduce ? false : { y: 90, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            onPointerLeave={() => setHover(-1)}
+            onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                    setFocus(-1)
+                    setHover(-1)
+                }
+            }}
+            onClickCapture={(e) => {
+                if (
+                    e.target instanceof Element &&
+                    e.target.closest('a,button') &&
+                    'pointerType' in e.nativeEvent &&
+                    e.nativeEvent.pointerType === 'touch'
+                )
+                    trigger(10)
+            }}
+            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 grid w-[min(23rem,calc(100vw-12px))] -translate-x-1/2 grid-cols-8 items-center rounded-full bg-background/80 p-2 shadow-xl ring-1 ring-border backdrop-blur-md sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:w-[29rem] sm:p-3"
+        >
+            {SECTIONS.map(({ icon: Icon, href, label }, i) => {
+                const active = activeSection === href.slice(1)
+                const distance =
+                    hover < 0 || reduce ? Infinity : Math.abs(hover - i)
+                const zoom = distance === 0 ? 1 : distance === 1 ? 0.35 : 0
+                return (
+                    <motion.a
+                        key={href}
+                        href={href}
+                        {...interaction(i, label)}
+                        aria-current={active ? 'location' : undefined}
+                        onClick={() => play()}
+                    >
+                        <motion.span
+                            animate={{ scale: 1 + zoom * 0.22, y: -7 * zoom }}
+                            transition={reduce ? { duration: 0 } : spring}
+                            className="pointer-events-none relative grid aspect-square w-[82%] max-w-10 place-items-center rounded-full bg-button"
+                        >
+                            {active && (
+                                <motion.span
+                                    layoutId={
+                                        reduce ? undefined : 'active-pill'
+                                    }
+                                    transition={spring}
+                                    className="absolute inset-0 rounded-full bg-foreground"
+                                />
+                            )}
+                            <Icon
+                                className={cn(
+                                    'relative size-1/2 transition-colors',
+                                    active
+                                        ? 'text-background'
+                                        : distance === 0
+                                          ? 'text-foreground'
+                                          : 'text-muted-foreground',
+                                )}
+                            />
+                        </motion.span>
+                        {tooltip(i, label)}
+                    </motion.a>
+                )
+            })}
+            <div className="col-span-2 grid grid-cols-2 rounded-full bg-button text-foreground ring-1 ring-border-2">
+                <motion.button
+                    type="button"
+                    {...interaction(6, 'Sound')}
+                    aria-pressed={soundEnabled}
+                    onClick={() => {
+                        if (soundEnabled) playToggle()
+                        toggleSound()
+                    }}
+                >
+                    {soundEnabled ? (
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M11 4 6 9H2v6h4l5 5Z" />
+                            {['M15 9q3 3 0 6', 'M18 5q7 7 0 14'].map((d, i) => (
+                                <motion.path
+                                    key={d}
+                                    d={d}
+                                    initial={reduce ? false : { pathLength: 0 }}
+                                    animate={{ pathLength: 1 }}
+                                    transition={{
+                                        duration: 0.18,
+                                        delay: i * 0.09,
+                                    }}
+                                />
+                            ))}
+                        </svg>
+                    ) : (
+                        <VolumeX size={18} />
+                    )}
+                    {tooltip(6, soundEnabled ? 'Mute sound' : 'Unmute sound')}
+                </motion.button>
+                <motion.button
+                    type="button"
+                    {...interaction(7, 'Dark mode')}
+                    aria-pressed={dark}
+                    onClick={() => {
+                        playToggle()
+                        toggleTheme()
+                    }}
+                >
+                    <span className="absolute left-0 h-5 w-px bg-border" />
+                    <Sun
+                        size={18}
+                        className={cn(
+                            'absolute transition-all duration-300',
+                            !dark && '-rotate-90 scale-50 opacity-0',
+                        )}
+                    />
+                    <Moon
+                        size={18}
+                        className={cn(
+                            'absolute transition-all duration-300',
+                            dark && 'rotate-90 scale-50 opacity-0',
+                        )}
+                    />
+                    {tooltip(7, 'Theme')}
+                </motion.button>
+            </div>
+        </motion.nav>
     )
 }
