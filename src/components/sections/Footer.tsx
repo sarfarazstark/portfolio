@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import type { Footer as FooterType } from '@/types/portfolio'
 import { RollPill } from './Hero'
 import { Mail } from 'lucide-react'
@@ -70,6 +71,10 @@ const Footer = ({ footer }: { footer: FooterType }) => {
             <section id="credit">
                 <div className="px-4 py-5 text-center font-mono text-[10.5px] tracking-wide text-muted-4 sm:px-6.5">
                     © {new Date().getFullYear()} Sarfaraz — built in the open.
+                    <div className="flex justify-center gap-5 text-xs text-muted-foreground">
+                        <Link to="/build-notes" className="py-3 underline-offset-4 hover:underline">Build notes</Link>
+                        <Link to="/time-machine" className="py-3 underline-offset-4 hover:underline">Time machine</Link>
+                    </div>
                 </div>
             </section>
         </>

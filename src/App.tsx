@@ -11,6 +11,8 @@ import { useTheme } from '@/hooks/useTheme'
 import Dock from '@/components/dock/Dock'
 import HomePage from '@/pages/HomePage'
 import ProjectsPage from '@/pages/ProjectsPage'
+import { BuildNotes, TimeMachine } from '@/pages/BehindTheSite'
+import NotFound from '@/pages/NotFound'
 import Redirect from '@/components/ui/Redirect'
 
 function ScrollToTop() {
@@ -35,6 +37,9 @@ function AnimatedRoutes() {
                 <Routes location={location}>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/projects" element={<ProjectsPage />} />
+                    <Route path="/build-notes" element={<BuildNotes />} />
+                    <Route path="/time-machine" element={<TimeMachine />} />
+                    <Route path="*" element={<NotFound />} />
                     {/* Singular is what people type; keep it working. */}
                     <Route
                         path="/project"
