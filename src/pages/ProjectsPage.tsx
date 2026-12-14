@@ -41,7 +41,7 @@ export default function ProjectsPage() {
     }, [selectedTags])
 
     return (
-        <main className="relative z-10 mx-auto max-w-215 px-3 pt-7 pb-16">
+        <main className="relative z-10 mx-auto max-w-215 px-3 pt-3 pb-16 sm:pt-7">
             <div className="sheet-frame bg-background">
                 <div className="hl px-4 pt-6 pb-5 sm:px-6.5">
                     <button

@@ -24,7 +24,7 @@ export default function HomePage() {
     })
 
     return (
-        <main className="relative z-10 mx-auto max-w-215 px-3 pt-7 pb-32">
+        <main className="relative z-10 mx-auto max-w-215 px-3 pt-3 pb-28 sm:pt-7">
             <div className="sheet-frame bg-background">
                 {/* Decorative band above the hero: no text of its own, so it
                     reads as a scene change rather than a block. Sized to the
