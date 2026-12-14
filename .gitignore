@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 /public/resume.pdf
+/public/resume-preview.png
 *.local
 
 # Editor directories and files

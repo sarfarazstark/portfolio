@@ -1,25 +1,34 @@
+import { useState } from 'react'
+import ResumePreview from './ResumePreview'
 import { motion } from 'framer-motion'
 import { Download } from 'lucide-react'
 import { Ascii } from 'ascii.rest/react'
 import type { Profile } from '@/types/portfolio'
 
 const Hero = ({ profile }: { profile: Profile }) => {
+    const [portrait, setPortrait] = useState(0)
+    const styles = ['photo', 'pixel art', 'ASCII']
+    const next = (portrait + 1) % styles.length
     return (
         <div className="hl relative flex flex-col gap-4.5 px-4 py-5 sm:flex-row sm:items-center sm:gap-4.5 sm:px-6">
-            <motion.div
+            <motion.button
+                type="button"
+                title={`Show ${styles[next]} portrait`}
+                aria-label={`Change avatar: ${profile.name}, currently ${styles[portrait]}`}
+                onClick={() => setPortrait(next)}
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="w-23 shrink-0 rounded-[14px] bg-card p-1 ring-1 ring-border-2 shadow-(--shadow-card) max-sm:mx-auto"
+                className="w-23 shrink-0 cursor-pointer rounded-[14px] bg-card p-1 ring-1 ring-border-2 shadow-(--shadow-card) hover:shadow-(--shadow-lift) max-sm:mx-auto"
             >
                 <img
-                    src={profile.avatar}
+                    src={[profile.avatar, '/avatar-pixel.webp', '/avatar-ascii.webp'][portrait]}
                     alt={profile.name}
                     width={184}
                     height={184}
                     className="aspect-square w-full rounded-[10px] object-cover"
                 />
-            </motion.div>
+            </motion.button>
 
             <div className="min-w-0 flex-1">
                 <motion.h1
@@ -95,10 +104,11 @@ export function RollPill({
     const win = size === 'lg' ? 'h-5' : 'h-4.5'
     const line = size === 'lg' ? 'leading-5' : 'leading-[18px]'
 
-    return (
+    const link = (
         <a
             href={href}
             download={download}
+            aria-label={children}
             target={download || href.startsWith('mailto:') ? undefined : '_blank'}
             rel="noreferrer"
             className={[
@@ -150,4 +160,7 @@ export function RollPill({
             {download && <Download aria-hidden="true" className="size-3.5" />}
         </a>
     )
+    return download && href === '/resume.pdf' ? (
+        <ResumePreview>{link}</ResumePreview>
+    ) : link
 }
