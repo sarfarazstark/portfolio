@@ -1,11 +1,10 @@
-import { useMemo, useEffect } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import portfolioData from '@/data/portfolio.json'
 import type { PortfolioData } from '@/types/portfolio'
 import { useSeo } from '@/hooks/useSeo'
-import { useProjectFilter } from '@/hooks/useProjectFilter'
+import { allTags, matchesFilters, useProjectFilter } from '@/hooks/useProjectFilter'
 import ProjectCard from '@/components/sections/Projects/ProjectCard'
 import AdvancedFilter from '@/components/sections/Projects/AdvancedFilter'
 
@@ -23,23 +22,9 @@ export default function ProjectsPage() {
     const reduceMotion = useReducedMotion()
     const { selectedTags, resetFilters } = useProjectFilter()
 
-    useEffect(() => {
-        return () => resetFilters()
-    }, [resetFilters])
-
-    const allTags = useMemo(() => {
-        const tags = new Set<string>()
-        data.projects.forEach((p) => p.tags.forEach((t) => tags.add(t)))
-        return Array.from(tags).sort()
-    }, [])
-
-    const filteredProjects = useMemo(() => {
-        return data.projects.filter(
-            (p) =>
-                selectedTags.length === 0 ||
-                selectedTags.some((tag) => p.tags.includes(tag)),
-        )
-    }, [selectedTags])
+    const filteredProjects = data.projects.filter((project) =>
+        matchesFilters(project.id, selectedTags),
+    )
 
     return (
         <main className="relative z-10 mx-auto max-w-215 px-3 pt-3 pb-16 sm:pt-7">
