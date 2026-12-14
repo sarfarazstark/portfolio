@@ -1,3 +1,4 @@
+import Inspector from './Inspector'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
     Home,
@@ -38,6 +39,7 @@ const SECTIONS = [
 ] as const
 
 export default function Dock() {
+    const [inspect, setInspect] = useState(false)
     const { theme, toggleTheme } = useTheme()
     const [activeSection, setActiveSection] = useState<string>('home')
     const reduce = useReducedMotion()
@@ -64,19 +66,18 @@ export default function Dock() {
                 return
             }
 
-            // Priority 2: the active section is the lowest one whose top has
-            // passed the threshold, i.e. the one on screen rather than the
-            // last id in a list. This aligns with scroll-padding-top in
-            // index.css and does not depend on the order of SECTIONS.
+            // Near the end, short sections may never reach the top reading line.
+            const remaining = totalHeight - scrollPosition
+            const threshold = Math.max(150, window.innerHeight - remaining * 2)
             let currentSection = 'home'
             let closest = -Infinity
-            const threshold = 150 // px from the top
 
             for (const { href } of SECTIONS) {
                 const element = document.getElementById(href.slice(1))
                 if (!element) continue
                 const { top } = element.getBoundingClientRect()
-                if (top <= threshold && top > closest) {
+                const readingLine = href === '#contact' ? 150 : threshold
+                if (top <= readingLine && top > closest) {
                     closest = top
                     currentSection = href.slice(1)
                 }
@@ -86,10 +87,13 @@ export default function Dock() {
         }
 
         window.addEventListener('scroll', handleScroll, { passive: true })
-        // Trigger initial check
+        window.addEventListener('resize', handleScroll)
         handleScroll()
 
-        return () => window.removeEventListener('scroll', handleScroll)
+        return () => {
+            window.removeEventListener('scroll', handleScroll)
+            window.removeEventListener('resize', handleScroll)
+        }
     }, [])
 
     function interaction(index: number, label: string) {
@@ -127,6 +131,34 @@ export default function Dock() {
 
     const dark = theme === 'dark'
     return (
+        <>
+        <button
+            type="button"
+            aria-label="Inspect mode"
+            title={inspect ? 'Exit inspect mode' : 'Inspect page'}
+            aria-pressed={inspect}
+            onClick={() => {
+                playToggle()
+                setInspect(!inspect)
+            }}
+            className="fixed top-[calc(1rem+env(safe-area-inset-top))] right-4 z-50 grid size-11 place-items-center rounded-full bg-background/90 text-foreground shadow-md ring-1 ring-border backdrop-blur-md aria-pressed:bg-blue-700 aria-pressed:text-white sm:right-6 lg:top-auto lg:right-auto lg:bottom-[calc(2.25rem+env(safe-area-inset-bottom))] lg:left-[calc(50%+15.25rem)]"
+        >
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor">
+                <rect x="3" y="3" width="1.5" height="1.5" />
+                <rect x="6.5" y="3" width="1.5" height="1.5" />
+                <rect x="10" y="3" width="1.5" height="1.5" />
+                <rect x="13.5" y="3" width="1.5" height="1.5" />
+                <rect x="17" y="3" width="1.5" height="1.5" />
+                <rect x="3" y="6.5" width="1.5" height="1.5" />
+                <rect x="3" y="10" width="1.5" height="1.5" />
+                <rect x="3" y="13.5" width="1.5" height="1.5" />
+                <rect x="3" y="17" width="1.5" height="1.5" />
+                <rect x="17" y="6.5" width="1.5" height="1.5" />
+                <rect x="6.5" y="17" width="1.5" height="1.5" />
+                <path d="M10 10h7v1.75h-4.01l5.51 5.51-1.24 1.24-5.51-5.51V17H10v-7z" />
+            </svg>
+        </button>
+        {inspect && <Inspector onExit={setInspect} />}
         <motion.nav
             aria-label="Main navigation"
             initial={reduce ? false : { y: 90, opacity: 0 }}
@@ -236,9 +268,9 @@ export default function Dock() {
                     type="button"
                     {...interaction(7, 'Dark mode')}
                     aria-pressed={dark}
-                    onClick={() => {
+                    onClick={(event) => {
                         playToggle()
-                        toggleTheme()
+                        toggleTheme(event.currentTarget)
                     }}
                 >
                     <span className="absolute left-0 h-5 w-px bg-border" />
@@ -260,5 +292,6 @@ export default function Dock() {
                 </motion.button>
             </div>
         </motion.nav>
+        </>
     )
 }

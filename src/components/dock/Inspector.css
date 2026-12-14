@@ -1,0 +1,7 @@
+section:has(> .inspect-target) {
+    position: relative;
+}
+
+section:has(> .inspect-target) > :not(.inspect-target) {
+    interactivity: inert;
+}
