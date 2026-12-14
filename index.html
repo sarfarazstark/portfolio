@@ -57,11 +57,21 @@
             content="Sarfaraz, full stack developer"
         />
 
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "Sarfaraz",
+                "url": "https://sarfaraz.fyi/"
+            }
+        </script>
+
         <!-- Person schema. Mirrors the visible profile; no invented claims. -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
                 "@type": "Person",
+                "@id": "https://sarfaraz.fyi/#person",
                 "name": "Sarfaraz",
                 "url": "https://sarfaraz.fyi/",
                 "image": "https://sarfaraz.fyi/avatar.webp",

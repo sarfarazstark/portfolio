@@ -19,7 +19,11 @@ function PageHeading({ title }: { title: string }) {
 
 export function TimeMachine() {
     const [split, setSplit] = useState(50)
-    useSeo({ title: 'Time machine — Sarfaraz', description: 'Compare two editions of my portfolio.', path: '/time-machine' })
+    useSeo({
+        title: 'Portfolio Time Machine: Two React Designs | Sarfaraz',
+        description: 'Compare two versions of my React and TypeScript portfolio side by side. Drag the divider to see what changed or browse the source for each version.',
+        path: '/time-machine',
+    })
 
     return (
         <main className="mx-auto max-w-215 px-3 py-7">
@@ -57,7 +61,11 @@ export function TimeMachine() {
 }
 
 export function BuildNotes() {
-    useSeo({ title: 'Build notes — Sarfaraz', description: 'Design and engineering decisions behind my portfolio.', path: '/build-notes' })
+    useSeo({
+        title: 'Building My Portfolio: Layout, Filters and PDF Resume | Sarfaraz',
+        description: 'How I designed the responsive layout, changed the animation when filtering projects and used Playwright to print a one-page resume from HTML.',
+        path: '/build-notes',
+    })
     return (
         <main className="mx-auto max-w-215 px-3 py-7">
             <div className="sheet-frame bg-background text-sm leading-relaxed">

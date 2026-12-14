@@ -12,9 +12,9 @@ const data = portfolioData as PortfolioData
 
 export default function ProjectsPage() {
     useSeo({
-        title: 'Projects — Sarfaraz, Full Stack Developer in Kolkata',
+        title: 'Web and Desktop Projects | Sarfaraz',
         description:
-            'Selected work by Sarfaraz: Next.js and Laravel apps including a gym management system, a podcast streaming app and Frontend Mentor challenges.',
+            'Browse my web and desktop projects, from a podcast streaming app to Motus, an offline gym management system. Filter by technology or read the case study.',
         path: '/projects',
     })
 

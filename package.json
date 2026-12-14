@@ -4,7 +4,7 @@
     "type": "module",
     "scripts": {
         "dev": "npm run resume && vite --port 5174",
-        "build": "npm run resume && node scripts/fetch-activity.mjs && tsc -b && vite build",
+        "build": "npm run resume && node scripts/fetch-activity.mjs && tsc -b && vite build && node scripts/prerender.mjs",
         "resume": "playwright install chromium --only-shell && node scripts/generate-resume.mjs",
         "activity": "node scripts/fetch-activity.mjs",
         "lint": "eslint .",

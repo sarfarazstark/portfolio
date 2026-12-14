@@ -53,7 +53,7 @@ npm run preview
 
 The build generates the PDF, refreshes contribution data, checks TypeScript, and writes the site to `dist/`. The build environment needs network access and must be able to run Chromium.
 
-Publish `dist/` at the root of your domain. Configure your host to serve `index.html` for client-side routes so visitors can open `/projects` directly. Netlify uses the included [redirect rule](public/_redirects). On other hosts, configure the equivalent fallback without rewriting requests for existing files such as `/resume.pdf`.
+Publish `dist/` at the root of your domain. The build renders each page listed in `public/sitemap.xml`. Serve the generated HTML at clean URLs and return `404.html` with status 404 for missing pages. Netlify uses the included [redirects](public/_redirects) for legacy links.
 
 ## License
 

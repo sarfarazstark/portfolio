@@ -1,9 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSeo } from '@/hooks/useSeo'
 
 export default function NotFound() {
-    const { pathname } = useLocation()
-    useSeo({ title: '404 — Sarfaraz', description: 'Page not found.', path: pathname })
+    useSeo({ title: 'Page not found | Sarfaraz', description: 'Page not found.', path: null })
 
     return (
         <main className="mx-auto grid min-h-svh max-w-2xl content-center gap-3 px-6 py-12 text-center">
