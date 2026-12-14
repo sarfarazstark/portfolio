@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Download } from 'lucide-react'
 import { Ascii } from 'ascii.rest/react'
 import type { Profile } from '@/types/portfolio'
 
@@ -74,12 +75,14 @@ export default Hero
  */
 export function RollPill({
     href,
+    download,
     children,
     icon,
     variant = 'bevel',
     size = 'sm',
 }: {
     href: string
+    download?: string
     children: string
     icon: React.ReactNode
     variant?: 'bevel' | 'white'
@@ -95,7 +98,8 @@ export function RollPill({
     return (
         <a
             href={href}
-            target={href.startsWith('mailto:') ? undefined : '_blank'}
+            download={download}
+            target={download || href.startsWith('mailto:') ? undefined : '_blank'}
             rel="noreferrer"
             className={[
                 size === 'lg'
@@ -143,6 +147,7 @@ export function RollPill({
                     ))}
                 </span>
             </span>
+            {download && <Download aria-hidden="true" className="size-3.5" />}
         </a>
     )
 }

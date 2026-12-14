@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Resume</title>
+        <meta name="description" content="Professional Resume" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <button class="print-btn" onclick="window.print()" aria-label="Print resume">Print</button>
+
+        <div id="resume"></div>
+
+        <script>
+            // ============================================
+            // UTILITY FUNCTIONS
+            // ============================================
+
+            /**
+             * Parse date string into Date object
+             * @param {string} dateStr - Date string (e.g., "Aug 2025" or "Present")
+             * @returns {Date}
+             */
+            const parseDate = (dateStr) => {
+                if (!dateStr || dateStr.toLowerCase() === 'present') {
+                    return new Date();
+                }
+                const parts = dateStr.trim().split(' ');
+                if (parts.length === 1) return new Date(parts[0], 0); // Just year
+
+                const [month, year] = parts;
+                const monthMap = {
+                    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+                    jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+                };
+                return new Date(year, monthMap[month.toLowerCase()] || 0);
+            };
+
+            /**
+             * Format month count into year/month string
+             * @param {number} totalMonths
+             * @returns {string}
+             */
+            const formatDuration = (totalMonths) => {
+                if (totalMonths < 1) return '1 mo';
+                const years = Math.floor(totalMonths / 12);
+                const months = totalMonths % 12;
+
+                const parts = [];
+                if (years > 0) parts.push(`${years} yr${years > 1 ? 's' : ''}`);
+                if (months > 0) parts.push(`${months} mo${months > 1 ? 's' : ''}`);
+
+                return parts.join(' ') || '1 mo';
+            };
+
+            /**
+             * Calculate duration between two dates
+             * @param {string} start - Start date (e.g., "Aug 2025")
+             * @param {string} end - End date (e.g., "Present" or "Dec 2025")
+             * @returns {string} Duration string
+             */
+            const calculateDuration = (start, end) => {
+                const startDate = parseDate(start);
+                const endDate = parseDate(end);
+
+                let months = (endDate.getFullYear() - startDate.getFullYear()) * 12 + 1;
+                months += endDate.getMonth() - startDate.getMonth();
+
+                return formatDuration(months);
+            };
+
+            const getTotalExperience = (experiences) => {
+                const activeMonths = new Set();
+
+                experiences
+                    .filter(exp => !exp.hidden)
+                    .forEach(exp => {
+                        const start = parseDate(exp.start);
+                        const end = parseDate(exp.end);
+
+                        // Populate a set with every month worked to avoid double-counting overlaps
+                        const current = new Date(start.getFullYear(), start.getMonth(), 1);
+                        const last = new Date(end.getFullYear(), end.getMonth(), 1);
+
+                        while (current <= last) {
+                            activeMonths.add(`${current.getFullYear()}-${current.getMonth()}`);
+                            current.setMonth(current.getMonth() + 1);
+                        }
+                    });
+
+                return formatDuration(activeMonths.size);
+            };
+
+            const sortByDate = (items) => {
+                return [...items].sort((a, b) => {
+                    return parseDate(b.start) - parseDate(a.start);
+                });
+            };
+
+            // ============================================
+            // RENDER FUNCTIONS
+            // ============================================
+
+            const renderHeader = (data) => `
+                <header class="header">
+                    <div class="header-content">
+                        <h1>${data.name}</h1>
+                        <p style="text-align: center; color: #666; font-size: 0.9em; margin-top: 6px;">
+                            ${getTotalExperience(data.experience)} of professional experience
+                        </p>
+                        <a href="tel:${data.phone}" style="margin-left: auto">${data.phone}</a>
+                    </div>
+                    <div class="contact contact-info">
+                        <a>${data.location}</a>
+                        <a href="http://${data.website}" target="_blank">${data.website}</a>
+                        <a href="https://${data.github}" target="_blank">${data.github}</a>
+                        <a href="https://${data.linkedin}" target="_blank">${data.linkedin}</a>
+                        <a href="mailto:${data.email}">${data.email}</a>
+                    </div>
+                </header>
+            `;
+
+            const renderSkills = (skills) => `
+                <section class="section section-skills">
+                    <div class="section-header">
+                        <h2>Technical Skills</h2>
+                    </div>
+                    <div class="skills-grid">
+                        ${skills.map(skill => `
+                            <div>
+                                <div class="skill-category">${skill.category}</div>
+                                <div class="skill-items">
+                                    <div class="tags tags-list">
+                                        ${skill.items.map(item => `<span class="tag">${item}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+
+            const renderExperience = (experiences) => `
+                <section class="section section-experience experience" aria-label="Experience">
+                    <div class="section-header">
+                        <h2>Experience</h2>
+                    </div>
+                    ${sortByDate(experiences).filter(exp => !exp.hidden).map(exp => `
+                        <div class="item job">
+                            <div class="item-header job-header flex-space-row">
+                                <div class="item-left info">
+                                    <span class="role">${exp.role}</span>
+                                    <span class="separator"></span>
+                                    <em class="company">${exp.company}</em>
+                                </div>
+                                <div class="item-right item-meta job-info timeline-dates">
+                                    <span class="location">${exp.location}</span>
+                                    <span class="separator-v"></span>
+                                    <span class="item-dates">
+                                        <span class="date text-left">${exp.start}</span>
+                                        <span class="separator"></span>
+                                        <span class="date">${exp.end}</span>
+                                    </span>
+                                    <span class="separator-v"></span>
+                                    <span style="color: #666; font-size: 0.95em">${calculateDuration(exp.start, exp.end)}</span>
+                                </div>
+                            </div>
+                            ${exp.tags?.length ? `
+                                <div class="tags tags-list" style="margin-top: 4px; margin-bottom: 4px">
+                                    ${exp.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                            ` : ''}
+                            ${exp.bullets?.length ? `
+                                <div class="item-body paragraph">
+                                    <ul>
+                                        ${exp.bullets.map(bullet => `<li>${bullet}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </section>
+            `;
+
+            const renderProjects = (projects) => `
+                <section class="section section-projects projects" aria-label="Projects">
+                    <div class="section-header">
+                        <h2>Projects</h2>
+                    </div>
+                    ${sortByDate(projects).filter(proj => !proj.hidden).map(proj => `
+                        <div class="item project">
+                            <div class="item-header flex-space-row">
+                                <div class="item-left">
+                                    <a href="${proj.url}">
+                                        <strong>${proj.name}</strong>
+                                    </a>
+                                </div>
+                                <div class="item-right timeline-dates">
+                                    <span class="date text-left">${proj.start}</span>
+                                    <span class="separator"></span>
+                                    <span class="date">${proj.end}</span>
+                                    <span class="separator-v"></span>
+                                    <span style="color: #666; font-size: 0.95em">${calculateDuration(proj.start, proj.end)}</span>
+                                </div>
+                            </div>
+                            ${proj.tags?.length ? `
+                                <div class="tags tags-list" style="margin-top: 4px; margin-bottom: 4px">
+                                    ${proj.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                            ` : ''}
+                            ${proj.bullets?.length ? `
+                                <div class="item-body paragraph">
+                                    <ul>
+                                        ${proj.bullets.map(bullet => `<li>${bullet}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </section>
+            `;
+
+            const renderEducation = (education) => `
+                <section class="section section-education" aria-label="Education">
+                    <div class="section-header">
+                        <h2>Education</h2>
+                    </div>
+                    ${education.filter(edu => !edu.hidden).map(edu => `
+                        <div class="education-item item">
+                            <div class="item-left flex-right-column">
+                                <strong>${edu.institution}</strong>
+                                <span class="paragraph">
+                                    <em style="font-family: 'Noto Serif', serif">${edu.degree}</em>
+                                </span>
+                            </div>
+                            <div class="item-right flex-left-column">
+                                <span style="display: flex; align-items: center">
+                                    <span class="date text-left">${edu.start}</span>
+                                    <span class="separator"></span>
+                                    <span class="date">${edu.end}</span>
+                                </span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </section>
+            `;
+
+            const renderCertifications = (certifications) => `
+                <section class="section section-certifications">
+                    <div class="section-header">
+                        <h2>Certifications</h2>
+                    </div>
+                    <div class="certificates">
+                        ${certifications.filter(cert => !cert.hidden).map(cert => `
+                            <div class="certificate item flex-space-row">
+                                <div class="cert-left info">
+                                    <span class="cert-name">
+                                        <a href="${cert.url}">${cert.name}</a>
+                                    </span>
+                                    <em class="issuer">
+                                        <span class="separator"></span>${cert.issuer}
+                                    </em>
+                                </div>
+                                <div class="cert-right item-meta">
+                                    <span style="display: flex; align-items: center">
+                                        <span class="date text-left">${cert.start}</span>
+                                        <span class="separator"></span>
+                                        <span class="date">${cert.end}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+
+            const renderLanguages = (languages) => `
+                <section class="section section-languages">
+                    <div class="section-header">
+                        <h2>Languages</h2>
+                    </div>
+                    <div class="tags tags-list">
+                        ${languages.map(lang => `<span class="tag">${lang}</span>`).join('')}
+                    </div>
+                </section>
+            `;
+
+            // Fetch and render
+            fetch('resume.json')
+                .then(res => res.json())
+                .then(data => {
+                    document.title = data.name;
+                    document.getElementById('resume').innerHTML = `
+                        ${renderHeader(data)}
+                        <main>
+                            ${renderSkills(data.skills)}
+                            ${renderExperience(data.experience)}
+                            ${renderProjects(data.projects)}
+                            ${renderEducation(data.education)}
+                            ${renderCertifications(data.certifications)}
+                            ${renderLanguages(data.languages)}
+                        </main>
+                    `;
+                });
+        </script>
+    </body>
+</html>

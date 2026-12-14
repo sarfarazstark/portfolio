@@ -4,10 +4,10 @@ A high-fidelity, pixel-perfect portfolio application built with **React 19** and
 
 ## 🚀 Project Overview
 
-My Portfolio is a data-driven portfolio designed for developers. It prioritizes a refined visual hierarchy, smooth micro-interactions, and ease of maintenance. The entire application's content—from my bio and skills to my project list—is managed through a single source of truth: `src/data/portfolio.json`.
+The portfolio reads its profile, work history, skills, and projects from `src/data/portfolio.json`. The downloadable resume uses `resume/resume.json`.
 
 ### Key Features
-- **Data-Driven Architecture:** Update your entire portfolio by simply editing a JSON file.
+- **Resume download:** The Resume button downloads a PDF without opening another site.
 - **Immersive Layers:** Advanced Sound & Haptic feedback system for tactile and audio-responsive UI.
 - **Modern Tech Stack:** Built with the latest React 19 features and Tailwind CSS v4.
 - **Micro-Interactions:** Powered by **Framer Motion**, featuring scroll reveals, staggered lists, and an interactive navigation dock.
@@ -63,6 +63,8 @@ To personalize the portfolio, modify the data in `src/data/portfolio.json`. This
 - **Education:** Degrees and certifications.
 - **Skills:** Technical expertise with corresponding icons.
 - **Projects:** Title, description, tech stack, links, and featured status.
+
+Edit `resume/resume.json` to update the PDF. Starting the development server or building the site regenerates it. Run `npm run resume` to refresh it while the server is running. The first run downloads Chromium.
 
 ### Customizing Styles
 The project uses **Tailwind CSS v4**. You can customize the theme and global styles in:

@@ -46,7 +46,11 @@ const Connect = ({
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="hl flex flex-wrap items-center gap-1.75 px-4 py-5 sm:px-6.5"
             >
-                <RollPill href={resume} icon={<FileText />}>
+                <RollPill
+                    href={resume}
+                    download="Md-Sarfaraz-Alam-Resume.pdf"
+                    icon={<FileText />}
+                >
                     Resume
                 </RollPill>
                 {links.map((social) => (

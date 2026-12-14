@@ -29,7 +29,7 @@ SQLite, Git, Figma.
 
 - [GitHub](https://github.com/sarfarazstark)
 - [LinkedIn](https://linkedin.com/in/sarfarazstark)
-- [Résumé](https://sarfaraz-resume.edgeone.app/)
+- [Résumé](https://sarfaraz.fyi/resume.pdf)
 
 ## Machine-readable
 
