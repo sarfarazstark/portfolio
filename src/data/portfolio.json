@@ -177,7 +177,7 @@
         },
         {
             "id": "6",
-            "title": "Developer Portfolio",
+            "title": "My Portfolio",
             "description": "An open-source portfolio with a built-in PDF resume generator.",
             "tags": ["Frontend", "React", "TypeScript"],
             "techStack": [
@@ -195,7 +195,7 @@
             "period": "Feb 19, 2026 - Mar 3, 2026",
             "image": "/images/portfolio.webp",
             "featured": false,
-            "slug": "developer-portfolio"
+            "slug": "my-portfolio"
         }
     ],
     "footer": {
