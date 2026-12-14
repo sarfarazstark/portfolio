@@ -178,7 +178,7 @@
         {
             "id": "6",
             "title": "Developer Portfolio",
-            "description": "THIS PORTFOLIO",
+            "description": "An open-source portfolio with a built-in PDF resume generator.",
             "tags": ["Frontend", "React", "TypeScript"],
             "techStack": [
                 "React 19",
