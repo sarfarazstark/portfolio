@@ -1,0 +1,106 @@
+.motus-demo {
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+}
+
+.motus-options {
+    display: flex;
+    padding: 4px;
+    border-radius: 12px;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.motus-options button {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 8px;
+    color: var(--muted-3);
+}
+
+.motus-options button[aria-pressed='true'] {
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.motus-demo button {
+    touch-action: manipulation;
+    transition: background-color 140ms ease-out, color 140ms ease-out, scale 140ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .motus-options button[aria-pressed='false']:hover {
+        color: var(--foreground);
+        background: color-mix(in srgb, var(--background) 50%, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .motus-demo button:enabled:active {
+        scale: 0.97;
+        transition-duration: 80ms;
+    }
+}
+
+.motus-demo :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+}
+
+.motus-demo input[type='range'] {
+    display: block;
+    width: 100%;
+    height: 44px;
+    cursor: pointer;
+    accent-color: var(--foreground);
+}
+
+@media (forced-colors: none) {
+    .motus-demo input[type='range'] {
+        appearance: none;
+        background: linear-gradient(currentColor, currentColor) left center no-repeat,
+            linear-gradient(var(--border), var(--border)) center / 100% 5px no-repeat;
+    }
+
+    .motus-demo input::-webkit-slider-thumb {
+        appearance: none;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--background);
+        box-shadow: 0 0 0 1px var(--foreground), 0 2px 4px rgb(0 0 0 / 15%);
+    }
+
+    .motus-demo input::-moz-range-thumb {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--background);
+        border: 1px solid var(--foreground);
+    }
+}
+
+@media (forced-colors: active) {
+    .motus-options button[aria-pressed='true'] {
+        text-decoration: underline;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+        .motus-source::details-content {
+            interpolate-size: allow-keywords;
+            overflow: clip;
+            height: 0;
+            opacity: 0;
+            transition: height 200ms ease-out, opacity 150ms ease-out, content-visibility 200ms allow-discrete;
+        }
+
+        .motus-source[open]::details-content {
+            height: auto;
+            opacity: 1;
+        }
+    }
+}

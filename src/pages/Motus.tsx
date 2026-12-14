@@ -1,0 +1,154 @@
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowUp, ArrowUpRight, Code2, Plus } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { useSeo } from '@/hooks/useSeo'
+import CheckIn, { LocalPath } from './motus/CheckIn'
+import { Allocation, Receipt } from './motus/Billing'
+import './motus/controls.css'
+
+function Dashboard() {
+    return (
+        <figure className="bg-surface-3 p-3 sm:p-4">
+            <a className="block rounded-md focus-visible:outline-offset-4" href="/images/motus-dashboard.webp" target="_blank" rel="noreferrer" aria-label="Open full-size Motus dashboard in a new tab">
+                <img className="w-full cursor-zoom-in rounded-md shadow-lg" src="/images/motus-dashboard.webp" alt="Motus dashboard showing revenue, profit and daily check-ins" />
+            </a>
+        </figure>
+    )
+}
+
+const chapters = ['Architecture', 'Attendance', 'Payments', 'Receipts']
+
+function ChapterNav() {
+    const [active, setActive] = useState('')
+
+    useEffect(() => {
+        const sections = document.querySelectorAll<HTMLElement>('article > section[id]')
+        function trackChapter() {
+            const line = Math.max(128, window.innerHeight / 3)
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+            let current = ''
+            for (const section of sections) {
+                if (!atEnd && section.getBoundingClientRect().top > line) break
+                current = section.id
+            }
+            setActive(current)
+        }
+
+        trackChapter()
+        window.addEventListener('scroll', trackChapter, { passive: true })
+        window.addEventListener('resize', trackChapter)
+        return () => {
+            window.removeEventListener('scroll', trackChapter)
+            window.removeEventListener('resize', trackChapter)
+        }
+    }, [])
+
+    return (
+        <nav aria-label="Case study sections" className="sticky top-0 z-10 flex justify-between border-y border-border bg-background px-3 text-[11px] min-[360px]:text-xs sm:justify-start sm:gap-7 sm:px-4 sm:text-sm">
+            {chapters.map(label => {
+                const id = label.toLowerCase()
+                return (
+                    <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+                        className="relative flex min-h-11 items-center text-muted-3 transition-colors hover:text-foreground focus-visible:outline-offset-2 aria-[current=location]:text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full after:bg-current after:opacity-0 hover:after:opacity-25 aria-[current=location]:after:opacity-100">
+                        {label}
+                    </a>
+                )
+            })}
+        </nav>
+    )
+}
+
+function Chapter({ index, title, children, example }: {
+    index: number
+    title: string
+    children: React.ReactNode
+    example: React.ReactNode
+}) {
+    const label = chapters[index]
+    return (
+        <section id={label.toLowerCase()} className="grid items-start gap-6 border-b border-border px-3 py-5 sm:px-4 sm:py-6 lg:grid-cols-2 lg:gap-8">
+            <div className="min-w-0 space-y-4 text-[15px] leading-[1.75] text-pretty text-muted-2">
+                <p className="font-mono text-xs text-muted-3">0{index + 1} / {label}</p>
+                <h2 className="text-[26px] leading-tight tracking-[-0.04em] text-balance text-foreground sm:text-3xl">{title}</h2>
+                {children}
+            </div>
+            {example}
+        </section>
+    )
+}
+
+function Source({ file, children }: { file: string; children: string }) {
+    return (
+        <details className="motus-source group text-muted-3">
+            <summary className="flex min-h-11 items-center gap-2 rounded-lg font-mono text-xs hover:text-foreground">
+                <Code2 size={16} /> {file} <Plus className="ml-auto transition-transform duration-200 ease-out group-open:rotate-45" size={16} />
+            </summary>
+            <pre className="rounded-lg bg-surface-3 p-4 text-xs leading-6 wrap-anywhere whitespace-pre-wrap"><code>{children}</code></pre>
+        </details>
+    )
+}
+
+export default function Motus() {
+    useSeo({ title: 'Motus — Sarfaraz', description: 'How Motus handles gym check-ins and billing without Wi-Fi. Try the attendance and payment logic.', path: '/projects/motus' })
+    return (
+        <main id="top" className="mx-auto max-w-215 px-3 pt-3 pb-16 font-normal sm:pt-7">
+            <article className="sheet-frame bg-background px-px">
+                <nav aria-label="Project links" className="flex justify-between border-b border-border px-3 py-1 text-sm sm:px-4 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-2 [&_a]:underline-offset-4 [&_a:hover]:underline">
+                    <Link to="/projects"><ArrowLeft size={15} /> All projects</Link>
+                    <a href="https://motus.shalestack.com/">Visit Motus <ArrowUpRight size={15} /></a>
+                </nav>
+                <header className="grid items-end gap-6 p-3 sm:p-4 lg:grid-cols-[1fr_15rem] lg:gap-8">
+                    <div>
+                        <p className="font-mono text-xs text-muted-3">Case study / Gym management</p>
+                        <h1 className="mt-4 text-5xl tracking-[-0.06em] sm:text-6xl">Motus</h1>
+                        <p className="mt-4 max-w-xl text-lg leading-relaxed tracking-tight text-pretty text-muted-2 sm:text-xl">I built a desktop app so gym staff could check in members, collect fees and print receipts even when the internet goes down.</p>
+                    </div>
+                    <dl className="space-y-2 text-sm [&_div]:flex [&_div]:justify-between [&_div]:gap-2 [&_dt]:text-muted-3">
+                        <div><dt>Started</dt><dd>Feb 2026</dd></div>
+                        <div><dt>Desktop</dt><dd>Electron, React</dd></div>
+                        <div><dt>Data</dt><dd>SQLite, Drizzle</dd></div>
+                    </dl>
+                </header>
+                <ChapterNav />
+                <Dashboard />
+                <Chapter index={0} title="What has to work without Wi-Fi?" example={<LocalPath />}>
+                    <p>A member scans at 08:00. The connection drops. At 08:05 they scan again. A cached member list can tell the receptionist who’s at the desk, but it can’t tell them about a check-in it never saved.</p>
+                    <p>I kept the attendance record on the desk computer. The next scan reads the same database the first scan wrote to. When Wi-Fi comes back, there’s nothing to replay.</p>
+                </Chapter>
+                <Chapter index={1} title="When is a second scan a new visit?" example={<CheckIn />}>
+                    <p>The tricky part was separating a retry from a return visit. Motus checks for an accepted scan on the same attendance date within the last 30 minutes. A retry leaves the original timestamp alone.</p>
+                    <p>At 08:30 the scan still counts as a retry. At 08:31 it can go through. SQLite keeps one row per member per date, so the new time replaces the old one without increasing the daily headcount.</p>
+                    <Source file="attendance-handler.ts">{`and(
+    eq(attendance.memberId, member.id),
+    eq(attendance.attendanceDate, todayStr),
+    gte(attendance.checkInTime, thirtyMinsAgo),
+    or(eq(attendance.status, 'successful'), eq(attendance.status, 'overridden'))
+)`}</Source>
+                </Chapter>
+                <Chapter index={2} title="One payment, two months of dues" example={<Allocation />}>
+                    <p>June’s ₹1,000 fee is half paid. July’s is untouched. A member hands over ₹800. Putting all of it toward July would leave an older debt on the books.</p>
+                    <p>Motus applies ₹500 to June first, then ₹300 to July. Anything beyond both balances becomes credit. The payment stays intact for the receipt.</p>
+                    <p>I separated the calculation from the database writes. The planner takes balances in due-date order, so I can test partial payments without starting Electron or opening SQLite.</p>
+                    <Source file="allocation-plan.ts">{`const due = Math.max(0, charge.amount - charge.paidAmount);
+if (due <= 0) continue;
+const applied = Math.min(remaining, due);
+const newPaidAmount = charge.paidAmount + applied;`}</Source>
+                </Chapter>
+                <Chapter index={3} title="The receipt was ₹180 too high" example={<Receipt />}>
+                    <p>In this example, the cashier takes ₹1,180 for a ₹1,000 plan with 18% tax. The original receipt prints ₹1,360. The payment in the database is correct.</p>
+                    <p>A billing audit traced the error to the print view. Each allocation already included tax. The template treated that amount as the net fee and added tax again.</p>
+                    <p>The fix was to sum the gross amounts directly and show net and tax separately. No payment records needed changing.</p>
+                </Chapter>
+                <section className="space-y-4 px-3 py-6 sm:px-4">
+                    <h2 className="text-2xl tracking-tight">Where this design stops working</h2>
+                    <p className="max-w-[68ch] text-[15px] leading-7 text-muted-2">One desk can keep working through a network outage. Two independent desks can’t see each other’s scans. And if the computer fails, the gym can only recover what’s in its last usable backup. Motus checks the integrity of a database copy before encrypting it for backup.</p>
+                    <p className="max-w-[68ch] text-[15px] leading-7 text-muted-2">For a gym that tracks morning and evening visits separately, I’d keep each accepted scan and count distinct members for the daily report. That costs more storage but preserves the history the current row overwrites.</p>
+                </section>
+                <footer className="flex justify-between border-t border-border px-3 py-2 text-sm sm:px-4">
+                    <Link className="inline-flex items-center gap-2 py-3" to="/projects"><ArrowLeft size={15} /> All projects</Link>
+                    <a className="inline-flex items-center gap-2 py-3" href="#top">Back to top <ArrowUp size={15} /></a>
+                </footer>
+            </article>
+        </main>
+    )
+}

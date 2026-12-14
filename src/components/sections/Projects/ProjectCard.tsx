@@ -1,9 +1,12 @@
+import { Link } from 'react-router-dom'
 import ProjectGallery from './ProjectGallery'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, GlobeIcon, Github } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, GlobeIcon, Github } from 'lucide-react'
 import type { Project } from '@/types/portfolio'
 import { cn } from '@/lib/utils'
 import { Chip } from '@/components/ui/sheet'
+
+const actionClass = 'btn-bevel group/link inline-flex items-center gap-1.25 rounded-lg py-1 pr-2 pl-2.5 text-xs font-normal text-foreground transition-shadow duration-300 ease-spring'
 
 /**
  * Split row: screenshot on one side, copy on the other. `flip` swaps the
@@ -85,6 +88,11 @@ const ProjectCard = ({
                         icon={<GlobeIcon />}
                     />
                 )}
+                {project.slug === 'motus-gym-management' && (
+                    <Link className={actionClass} to="/projects/motus">
+                        Read case study <ArrowRight aria-hidden className="size-3 text-muted-4" />
+                    </Link>
+                )}
             </div>
         </div>
     </motion.article>
@@ -107,7 +115,7 @@ function LinkChip({
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="btn-bevel group/link inline-flex items-center gap-1.25 rounded-lg py-1 pr-2 pl-2.5 text-xs font-medium text-foreground transition-shadow duration-300 ease-spring"
+            className={actionClass}
         >
             <span className="size-3 text-muted-foreground [&>svg]:size-3">
                 {icon}

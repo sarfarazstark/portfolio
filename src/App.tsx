@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { useEffect } from 'react'
 import {
     BrowserRouter as Router,
@@ -14,6 +15,8 @@ import ProjectsPage from '@/pages/ProjectsPage'
 import { BuildNotes, TimeMachine } from '@/pages/BehindTheSite'
 import NotFound from '@/pages/NotFound'
 import Redirect from '@/components/ui/Redirect'
+
+const Motus = lazy(() => import('@/pages/Motus'))
 
 function ScrollToTop() {
     const { pathname } = useLocation()
@@ -37,6 +40,7 @@ function AnimatedRoutes() {
                 <Routes location={location}>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/projects" element={<ProjectsPage />} />
+                    <Route path="/projects/motus" element={<Suspense fallback={<p role="status">Loading case study…</p>}><Motus /></Suspense>} />
                     <Route path="/build-notes" element={<BuildNotes />} />
                     <Route path="/time-machine" element={<TimeMachine />} />
                     <Route path="*" element={<NotFound />} />
