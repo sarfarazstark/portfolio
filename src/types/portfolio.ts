@@ -36,6 +36,7 @@ export interface Project {
     }
     period?: string
     image: string
+    gallery?: string[]
     featured: boolean
     slug: string
 }

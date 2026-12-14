@@ -1,3 +1,4 @@
+import ProjectGallery from './ProjectGallery'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, GlobeIcon, Github } from 'lucide-react'
 import type { Project } from '@/types/portfolio'
@@ -32,12 +33,7 @@ const ProjectCard = ({
                 flip && 'md:translate-x-full',
             )}
         >
-            <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
-            />
+            <ProjectGallery project={project} />
             {/* The photo is opaque, so it covers the ring .sheet-frame draws
                 under the card. --border is 10% ink, which vanishes over art,
                 so this edge takes the foreground colour instead: dark on a
