@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import type { Social } from '@/types/portfolio'
 import { RollPill } from './Hero'
 import { SectionHeader } from '@/components/ui/sheet'
 import {
+    Check,
+    Copy,
     Github,
     Linkedin,
     Mail,
@@ -30,12 +33,6 @@ const Connect = ({
     socials: Social[]
     resume: string
 }) => {
-    const links = socials.map((s) =>
-        s.platform === 'Email'
-            ? { ...s, url: `mailto:${s.url}` }
-            : s,
-    )
-
     return (
         <section id="connect">
             <SectionHeader>Connect</SectionHeader>
@@ -53,7 +50,9 @@ const Connect = ({
                 >
                     Resume
                 </RollPill>
-                {links.map((social) => (
+                {socials.map((social) => social.platform === 'Email' ? (
+                    <EmailActions key={social.platform} email={social.url} />
+                ) : (
                     <RollPill
                         key={social.platform}
                         href={social.url}
@@ -68,3 +67,48 @@ const Connect = ({
 }
 
 export default Connect
+
+function EmailActions({ email }: { email: string }) {
+    const [status, setStatus] = useState<'idle' | 'copying' | 'copied' | 'failed'>('idle')
+    useEffect(() => {
+        if (status !== 'copied') return
+        const timer = setTimeout(() => setStatus('idle'), 1800)
+        return () => clearTimeout(timer)
+    }, [status])
+
+    async function copy() {
+        setStatus('copying')
+        try {
+            await navigator.clipboard.writeText(email)
+            setStatus('copied')
+        } catch {
+            setStatus('failed')
+        }
+    }
+
+    return (
+        <>
+            <span role="group" aria-label="Email" className="btn-bevel inline-flex rounded-lg [&>a]:rounded-r-none [&>a]:shadow-none! [&>a]:bg-transparent!">
+                <RollPill href={`mailto:${email}`} icon={ICONS.Email}>{email}</RollPill>
+                <button
+                    type="button"
+                    aria-label={`Copy ${email}`}
+                    title={`Copy ${email}`}
+                    className="grid size-8.5 cursor-pointer place-items-center rounded-r-lg border-l border-border text-foreground"
+                    disabled={status === 'copying'}
+                    onClick={copy}
+                >
+                    {status === 'copied' ? (
+                        <Check size={15} className="text-green-600 dark:text-green-400" />
+                    ) : (
+                        <Copy size={15} />
+                    )}
+                </button>
+            </span>
+            <span role="status" className={status === 'failed' ? 'w-full text-xs' : 'sr-only'}>
+                {status === 'copied' && 'Email copied'}
+                {status === 'failed' && <>Copy failed. Select the address: <span className="select-all break-all">{email}</span></>}
+            </span>
+        </>
+    )
+}
