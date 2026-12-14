@@ -1,102 +1,60 @@
-# My Portfolio [![Netlify Status](https://api.netlify.com/api/v1/badges/44abef9d-1f92-4aad-a3a6-48eb5720b54d/deploy-status)](https://app.netlify.com/projects/sarfaraz-pf/deploys)
+# Developer portfolio
 
-A high-fidelity, pixel-perfect portfolio application built with **React 19** and **TypeScript**, leveraging **Vite** for the build process and **Tailwind CSS v4** for modern, CSS-first utility styling.
+[Live demo](https://sarfaraz.fyi/) · [Projects](https://sarfaraz.fyi/projects) · [MIT License](LICENSE)
 
-## 🚀 Project Overview
+This is the source for [Sarfaraz’s portfolio](https://github.com/sarfarazstark). Fork it to publish your own work, or reuse individual components in another project. You can edit most of the site content in JSON and deploy the result as a static site without a database or CMS.
 
-The portfolio reads its profile, work history, skills, and projects from `src/data/portfolio.json`. The downloadable resume uses `resume/resume.json`.
+## What’s included
 
-### Key Features
-- **Resume download:** The Resume button downloads a PDF without opening another site.
-- **Immersive Layers:** Advanced Sound & Haptic feedback system for tactile and audio-responsive UI.
-- **Modern Tech Stack:** Built with the latest React 19 features and Tailwind CSS v4.
-- **Micro-Interactions:** Powered by **Framer Motion**, featuring scroll reveals, staggered lists, and an interactive navigation dock.
-- **Theme Support:** Native light and dark mode with a sophisticated neutral Zinc-based palette.
-- **Dynamic Project Filtering:** Advanced filtering system powered by **Zustand** that automatically cleans up stale tags.
-- **High-Quality Iconography:** Integrated with **Lucide React** and **Devicon** for a professional look.
-- **Responsive Navigation:** A floating, animated Dock with smooth-scroll integration and scroll-padding.
+- **Home page:** Introduce yourself, highlight selected projects, and list your experience, education, skills by category, and contact links.
+- **Project archive:** Visitors can filter your projects by technology at `/projects`.
+- **Contribution calendar:** Show public GitHub and GitLab activity, refreshed at build time.
+- **Downloadable resume:** Generate a PDF from a separate resume template so you can tailor it independently of the site.
+- **Navigation:** A floating dock tracks the current section and supports keyboard navigation, reduced motion, light and dark themes, optional sound, and haptics on supported devices.
 
----
+Built with React, TypeScript, Vite, and Tailwind CSS. The interface uses Framer Motion, Zustand, [Lucide](https://lucide.dev/), [Devicon](https://devicon.dev/), [soundcn](https://github.com/kapishdima/soundcn), and [web-haptics](https://github.com/lochie/web-haptics).
 
-## 🛠️ Technologies Used
+## Run locally
 
-- **Core:** [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite](https://vitejs.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/)
-- **Immersive Layers:** [web-haptics](https://github.com/lochie/web-haptics), [soundcn](https://github.com/kapishdima/soundcn) (UI Sound Registry)
-- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
-- **Icons:** [Lucide React](https://lucide.dev/), [Devicon](https://devicon.dev/)
-- **Utilities:** [clsx](https://github.com/lukeed/clsx), [tailwind-merge](https://github.com/dcastil/tailwind-merge)
+Install Node.js and npm. To keep your own copy on GitHub, [fork the repository](https://github.com/sarfarazstark/portfolio/fork) and use your fork’s URL in the clone command.
 
----
+```sh
+git clone https://github.com/sarfarazstark/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
 
-## 📦 Setup & Installation
+The first run downloads Chromium to generate the resume. Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-Follow these steps to get the project running locally:
+## Make it yours
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sarfarazstark/portfolio.git
-   cd portfolio
-   ```
+| What to change | Where to edit |
+| --- | --- |
+| Profile, contact links, experience, education, skills, and projects | [src/data/portfolio.json](src/data/portfolio.json) |
+| Resume content | [resume/resume.json](resume/resume.json) |
+| Resume layout and print styles | [resume/index.html](resume/index.html) and [resume/style.css](resume/style.css) |
+| Avatar, favicons, logos, and project images | [public/](public/) |
+| Theme colors and global styles | [src/index.css](src/index.css) |
+| Page titles, descriptions, and domain | [index.html](index.html), [src/hooks/useSeo.ts](src/hooks/useSeo.ts), and [src/pages/](src/pages/) |
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+**Resume:** Starting the dev server or building the site regenerates `public/resume.pdf`. If you edit the resume while the server is running, run `npm run resume` to refresh it. Change the download filename in [Connect.tsx](src/components/sections/Connect.tsx) too.
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+**Activity:** Set `GH_USER` and `GL_USER` to your GitHub and GitLab usernames in your shell and hosting provider’s build environment. Set `GL_HOST` if you use a GitLab instance other than `https://gitlab.com`. Otherwise, [the activity script](scripts/fetch-activity.mjs) uses the author’s accounts. Run `npm run activity` to refresh `src/data/activity.json` locally.
 
-4. **Open your browser:**
-   Navigate to `http://localhost:5173` to see the application in action.
+**Before publishing:** Search for `Sarfaraz` and `sarfaraz.fyi` outside the JSON files. Check the name banner, footer, contact links, and the files in `public/`, including `sitemap.xml`, `robots.txt`, `llms.txt`, and `.well-known/`. Download the PDF and confirm it contains only information you want to make public.
 
----
+## Build and deploy
 
-## 📝 Usage
+```sh
+npm run build
+npm run preview
+```
 
-### Updating Content
-To personalize the portfolio, modify the data in `src/data/portfolio.json`. This file controls:
-- **Profile Info:** Name, role, location, and bio.
-- **Experience:** Work history with logos and descriptions.
-- **Education:** Degrees and certifications.
-- **Skills:** Technical expertise with corresponding icons.
-- **Projects:** Title, description, tech stack, links, and featured status.
+The build generates the PDF, refreshes contribution data, checks TypeScript, and writes the site to `dist/`. The build environment needs network access and must be able to run Chromium.
 
-Edit `resume/resume.json` to update the PDF. Starting the development server or building the site regenerates it. Run `npm run resume` to refresh it while the server is running. The first run downloads Chromium.
+Publish `dist/` at the root of your domain. Configure your host to serve `index.html` for client-side routes so visitors can open `/projects` directly. Netlify uses the included [redirect rule](public/_redirects). On other hosts, configure the equivalent fallback without rewriting requests for existing files such as `/resume.pdf`.
 
-### Customizing Styles
-The project uses **Tailwind CSS v4**. You can customize the theme and global styles in:
-- `src/index.css`
-- `src/App.css`
+## License
 
----
-
-## 🕹️ Immersive Experience
-
-This portfolio goes beyond visual aesthetics by incorporating a multi-sensory feedback layer:
-
-- **Tactile Feedback:** Powered by [web-haptics](https://github.com/lochie/web-haptics), providing native-feeling, pattern-based haptic feedback for mobile web users, enhancing the physical feel of the UI.
-- **Audio Feedback:** Implements the [soundcn](https://github.com/kapishdima/soundcn) philosophy—700+ curated UI sounds delivered as self-contained TypeScript modules with **inline base64 data URIs**. This ensures zero-dependency, high-performance audio with no external asset fetching.
-
----
-
-## 💎 Credits & Acknowledgments
-
-Special thanks to the creators of the following tools and libraries that made this project possible:
-
-- **[soundcn](https://github.com/kapishdima/soundcn)** by [kapishdima](https://github.com/kapishdima) - For the innovative UI sound registry and zero-dependency audio architecture.
-- **[web-haptics](https://github.com/lochie/web-haptics)** by [lochie](https://github.com/lochie) - For the seamless haptic feedback API for the mobile web.
-- **[Framer Motion](https://www.framer.com/motion/)** - For the fluid, complex animations.
-- **[Lucide React](https://lucide.dev/)** & **[Devicon](https://devicon.dev/)** - For the comprehensive and high-quality iconography.
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for more details.
-
----
-
-*Built with ❤️ by [Sarfaraz](https://github.com/sarfarazstark)*
+You can use, modify, and distribute this project for personal or commercial purposes under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions of the software. A visible credit on your site is optional.
