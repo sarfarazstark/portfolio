@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { KubaiIconComponent } from 'kubai-icons-react'
 import Briefcase from 'kubai-icons-react/line/icons/briefcase'
@@ -62,6 +63,29 @@ const INKS = [
 /** :name: for an icon from ICONS; anything else stays literal text. */
 const MARKER = /:([a-z][a-z-]*):/g
 
+function InlineIcon({ Icon, color }: { Icon: KubaiIconComponent; color: string }) {
+    const [hover, setHover] = useState<boolean>()
+    const timer = useRef<number | undefined>(undefined)
+    useEffect(() => () => window.clearTimeout(timer.current), [])
+    return (
+        <Icon
+            size={22}
+            color={color}
+            aria-hidden="true"
+            focusable="false"
+            hover={hover}
+            onMouseDown={event => event.preventDefault()}
+            onClick={() => {
+                window.clearTimeout(timer.current)
+                setHover(false)
+                requestAnimationFrame(() => setHover(true))
+                timer.current = window.setTimeout(() => setHover(false), 700)
+            }}
+            className="mx-0.5 inline-block -translate-y-px align-middle focus:outline-none"
+        />
+    )
+}
+
 /**
  * Renders a plain description string with inline Kubai icons, so the copy
  * stays a string in portfolio.json instead of becoming a component tree.
@@ -76,15 +100,7 @@ export function MarkedText({ text }: { text: string }) {
         const at = match.index ?? 0
         if (!Icon) continue
         if (at > last) parts.push(text.slice(last, at))
-        parts.push(
-            <Icon
-                key={at}
-                size={22}
-                color={INKS[ink++ % INKS.length]}
-                aria-hidden="true"
-                className="mx-0.5 inline-block -translate-y-px align-middle"
-            />,
-        )
+        parts.push(<InlineIcon key={at} Icon={Icon} color={INKS[ink++ % INKS.length]} />)
         last = at + match[0].length
     }
     if (last < text.length) parts.push(text.slice(last))
