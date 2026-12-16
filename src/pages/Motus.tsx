@@ -133,9 +133,11 @@ export default function Motus() {
     return (
         <main id="top" className="mx-auto max-w-215 px-3 pt-3 pb-16 font-normal sm:pt-7">
             <article className="sheet-frame bg-background px-px">
-                <nav aria-label="Project links" className="flex justify-between border-b border-border px-3 py-1 text-sm sm:px-4 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-2 [&_a]:underline-offset-4 [&_a:hover]:underline">
-                    <Link to="/projects"><ArrowLeft size={15} /> All projects</Link>
-                    <a href="https://motus.shalestack.com/">Visit Motus <ArrowUpRight size={15} /></a>
+                <nav aria-label="Project links" className="flex justify-between border-b border-border px-3 py-1 text-sm sm:px-4">
+                    <Link to="/projects" className="group inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">
+                        <ArrowLeft className="size-3 transition-transform duration-300 ease-out-expo group-hover:-translate-x-0.5" /> All projects
+                    </Link>
+                    <a href="https://motus.shalestack.com/" className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">Visit Motus <ArrowUpRight size={15} /></a>
                 </nav>
                 <header className="grid items-end gap-6 p-3 sm:p-4 lg:grid-cols-[1fr_15rem] lg:gap-8">
                     <div>
@@ -227,7 +229,9 @@ const newPaidAmount = charge.paidAmount + applied;`}</Source>
                     <p>If a gym needs to track morning and evening visits separately, I’d keep each accepted scan and count distinct members for the daily report. That costs more storage but preserves the history the current row overwrites.</p>
                 </Chapter>
                 <footer className="flex justify-between px-3 py-2 text-sm sm:px-4">
-                    <Link className="inline-flex items-center gap-2 py-3" to="/projects"><ArrowLeft size={15} /> All projects</Link>
+                    <Link className="group inline-flex items-center gap-1 py-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground" to="/projects">
+                        <ArrowLeft className="size-3 transition-transform duration-300 ease-out-expo group-hover:-translate-x-0.5" /> All projects
+                    </Link>
                     <a className="inline-flex items-center gap-2 py-3" href="#top">Back to top <ArrowUp size={15} /></a>
                 </footer>
             </article>
