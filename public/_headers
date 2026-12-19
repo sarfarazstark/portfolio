@@ -17,6 +17,9 @@
 /ascii-rest-edge-orbit-poster.webp
     Cache-Control: public, max-age=31536000, immutable
 
+/viaduct-steam-train-poster.avif
+    Cache-Control: public, max-age=31536000, immutable
+
 /*.js
     Cache-Control: public, max-age=31536000, immutable
 

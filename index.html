@@ -14,6 +14,14 @@
             content="Sarfaraz is a full stack developer in Kolkata building fast, modern web apps with Next.js, React and Laravel. See his projects, experience and open source work."
         />
         <link rel="canonical" href="https://sarfaraz.fyi/" />
+        <!-- The hero band's poster is the LCP element on mobile. Preload it so
+             it is not queued behind the module script and the video. -->
+        <link
+            rel="preload"
+            as="image"
+            href="/viaduct-steam-train-poster.avif"
+            fetchpriority="high"
+        />
         <meta name="author" content="Sarfaraz" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
 

@@ -38,7 +38,7 @@ export default function HomePage() {
                 >
                     <video
                         src="/viaduct-steam-train.mp4"
-                        poster="/viaduct-steam-train-poster.webp"
+                        poster="/viaduct-steam-train-poster.avif"
                         autoPlay
                         loop
                         muted

@@ -30,7 +30,11 @@ try {
             }
         })
         await page.waitForFunction(() => getComputedStyle(document.querySelector('#root > div > div')).opacity === '1')
-        files.set(path === '/' ? 'dist/index.html' : `dist${path}.html`, await page.content())
+        // React sets `muted` as a property, so it never reaches the serialized
+        // HTML; without the attribute the browser refuses to autoplay and the
+        // first video frame only paints after hydration, which is the LCP.
+        const html = (await page.content()).replace(/<video (?![^>]*\bmuted\b)/g, '<video muted ')
+        files.set(path === '/' ? 'dist/index.html' : `dist${path}.html`, html)
         if (url && path !== '/') await socialCard(page, path)
     }
     for (const [file, html] of files) {
