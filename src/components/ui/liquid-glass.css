@@ -1,0 +1,20 @@
+/*
+ * Theme-aware glass. The tint and edge are white in both themes, but the dark
+ * surface needs far less of either: the same 25% white that reads as frosted
+ * glass on a white page turns the dark dock into a grey slab.
+ *
+ * The edge is the sheet's hairline, not a lit bevel: a 2px white inset reads
+ * as a border painted on the pill rather than the rim of a piece of glass.
+ */
+.glass-surface {
+    --glass-tint: rgb(255 255 255 / 0.45);
+    --glass-edge: inset 0 0 0 1px rgb(9 9 11 / 0.1);
+    --glass-shadow: 0 4px 14px rgb(9 9 11 / 0.12);
+    box-shadow: var(--glass-shadow);
+}
+
+.dark .glass-surface {
+    --glass-tint: rgb(10 10 10 / 0.55);
+    --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    --glass-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+}

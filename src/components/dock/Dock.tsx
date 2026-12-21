@@ -227,7 +227,7 @@ export default function Dock() {
                     </motion.a>
                 )
             })}
-            <div className="col-span-2 grid grid-cols-2 rounded-full bg-button text-foreground ring-1 ring-border-2">
+            <div className="col-span-2 grid grid-cols-2 rounded-full bg-button/60 text-foreground ring-1 ring-border-2">
                 <motion.button
                     type="button"
                     {...interaction(6, 'Sound')}

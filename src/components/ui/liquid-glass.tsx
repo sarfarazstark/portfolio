@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import './liquid-glass.css'
 
 /**
  * Liquid glass surface: a blurred, turbulence-displaced backdrop under a
@@ -15,14 +16,13 @@ export function GlassEffect({
     style?: CSSProperties
 }) {
     const glassStyle: CSSProperties = {
-        boxShadow: '0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1)',
         transitionTimingFunction: 'cubic-bezier(0.175, 0.885, 0.32, 2.2)',
         ...style,
     }
 
     return (
         <div
-            className={`relative flex overflow-hidden transition-all duration-700 ${className}`}
+            className={`glass-surface relative flex overflow-hidden transition-all duration-700 ${className}`}
             style={glassStyle}
         >
             {/* Glass layers */}
@@ -36,13 +36,12 @@ export function GlassEffect({
             />
             <div
                 className="absolute inset-0 z-10 rounded-[inherit]"
-                style={{ background: 'rgba(255, 255, 255, 0.25)' }}
+                style={{ background: 'var(--glass-tint)' }}
             />
             <div
                 className="absolute inset-0 z-20 overflow-hidden rounded-[inherit]"
                 style={{
-                    boxShadow:
-                        'inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5)',
+                    boxShadow: 'var(--glass-edge)',
                 }}
             />
 
