@@ -11,7 +11,8 @@ import {
     Moon,
     VolumeX,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import LiquidGlass from 'liquid-glass-react'
 import { useTheme } from '@/hooks/useTheme'
 import { useSound } from '@/hooks/use-sound'
 import { useSoundSettings } from '@/hooks/useSoundSettings'
@@ -19,6 +20,7 @@ import { click001Sound } from '@/lib/click-001'
 import { toggle001Sound } from '@/lib/toggle-001'
 import { cn } from '@/lib/utils'
 import { useWebHaptics } from 'web-haptics/react'
+import './dock.css'
 
 const spring = { type: 'spring', stiffness: 430, damping: 29 } as const
 const target =
@@ -40,6 +42,7 @@ const SECTIONS = [
 
 export default function Dock() {
     const [inspect, setInspect] = useState(false)
+    const navRef = useRef<HTMLElement>(null)
     const { theme, toggleTheme } = useTheme()
     const [activeSection, setActiveSection] = useState<string>('home')
     const reduce = useReducedMotion()
@@ -160,6 +163,7 @@ export default function Dock() {
         </button>
         {inspect && <Inspector onExit={setInspect} />}
         <motion.nav
+            ref={navRef}
             aria-label="Main navigation"
             initial={reduce ? false : { y: 90, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -179,8 +183,24 @@ export default function Dock() {
                 )
                     trigger(10)
             }}
-            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 grid w-[min(23rem,calc(100vw-12px))] -translate-x-1/2 grid-cols-8 items-center rounded-full bg-background/80 p-2 shadow-xl ring-1 ring-border backdrop-blur-md sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:w-[29rem] sm:p-3"
+            className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto w-[min(23rem,calc(100vw-12px))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:w-[29rem]"
         >
+            {/* The glass wraps the dock, as the library's own example does, so
+                it sizes to the icons and refracts whatever scrolls behind the
+                pill. Its elasticity is off so it cannot fight the icon magnify. */}
+            <LiquidGlass
+                className="dock-glass"
+                cornerRadius={999}
+                padding="0"
+                elasticity={0}
+                displacementScale={100}
+                blurAmount={0.5}
+                saturation={140}
+                aberrationIntensity={2}
+                mouseContainer={navRef}
+                style={{ width: '100%', left: '50%', top: '50%' }}
+            >
+            <div className="grid w-full grid-cols-8 items-center rounded-full p-2 sm:p-3">
             {SECTIONS.map(({ icon: Icon, href, label }, i) => {
                 const active = activeSection === href.slice(1)
                 const distance =
@@ -291,6 +311,8 @@ export default function Dock() {
                     {tooltip(7, 'Theme')}
                 </motion.button>
             </div>
+            </div>
+            </LiquidGlass>
         </motion.nav>
         </>
     )

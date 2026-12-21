@@ -1,0 +1,28 @@
+/*
+ * liquid-glass-react sizes its inner surface to its children; the dock's grid
+ * is a block, so pin the surface and the library's content wrapper to the
+ * width the component positions.
+ */
+.dock-glass > .glass,
+.dock-glass > .glass > div {
+    width: 100%;
+}
+
+/*
+ * The library's shadow and highlight layers are siblings of the glass. With
+ * the glass in flow they are in flow too, and each one adds its own height to
+ * the dock, so the glass's own centring no longer cancels out. Take them out.
+ */
+nav[aria-label='Main navigation'] > div:not(.dock-glass),
+nav[aria-label='Main navigation'] > span {
+    position: absolute !important;
+}
+
+/*
+ * The library's frost sits on a child that also carries the displacement
+ * filter, which makes that child a backdrop root and leaves the blur inert
+ * here. The surface carries its own tint so the pill reads as glass.
+ */
+.dock-glass > .glass {
+    background: color-mix(in srgb, var(--card) 75%, transparent);
+}
