@@ -19,6 +19,7 @@ import { click001Sound } from '@/lib/click-001'
 import { toggle001Sound } from '@/lib/toggle-001'
 import { cn } from '@/lib/utils'
 import { useWebHaptics } from 'web-haptics/react'
+import { GlassEffect, GlassFilter } from '@/components/ui/liquid-glass'
 
 const spring = { type: 'spring', stiffness: 430, damping: 29 } as const
 const target =
@@ -179,8 +180,11 @@ export default function Dock() {
                 )
                     trigger(10)
             }}
-            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 grid w-[min(23rem,calc(100vw-12px))] -translate-x-1/2 grid-cols-8 items-center rounded-full bg-background/80 p-2 shadow-xl ring-1 ring-border backdrop-blur-md sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:w-[29rem] sm:p-3"
+            className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto w-[min(23rem,calc(100vw-12px))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:w-[29rem]"
         >
+            <GlassFilter />
+            <GlassEffect className="w-full rounded-full">
+            <div className="grid w-full grid-cols-8 items-center rounded-full p-2 sm:p-3">
             {SECTIONS.map(({ icon: Icon, href, label }, i) => {
                 const active = activeSection === href.slice(1)
                 const distance =
@@ -197,7 +201,7 @@ export default function Dock() {
                         <motion.span
                             animate={{ scale: 1 + zoom * 0.22, y: -7 * zoom }}
                             transition={reduce ? { duration: 0 } : spring}
-                            className="pointer-events-none relative grid aspect-square w-[82%] max-w-10 place-items-center rounded-full bg-button"
+                            className="pointer-events-none relative grid aspect-square w-[82%] max-w-10 place-items-center rounded-full bg-button/60 ring-1 ring-border-2	"
                         >
                             {active && (
                                 <motion.span
@@ -291,6 +295,8 @@ export default function Dock() {
                     {tooltip(7, 'Theme')}
                 </motion.button>
             </div>
+            </div>
+            </GlassEffect>
         </motion.nav>
         </>
     )
