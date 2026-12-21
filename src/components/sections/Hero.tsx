@@ -35,7 +35,7 @@ const Hero = ({ profile }: { profile: Profile }) => {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] max-sm:text-center"
+                    className="text-[28px] leading-[1.15] tracking-[-0.015em] max-sm:text-center"
                 >
                     {profile.name}
                 </motion.h1>
@@ -115,7 +115,7 @@ export function RollPill({
                 size === 'lg'
                     ? 'h-11 gap-2.25 rounded-xl px-5 text-[13px]'
                     : 'h-8.5 gap-1.75 rounded-lg px-3.25 text-xs',
-                'group inline-flex items-center font-medium transition-[box-shadow,background-color] duration-300 ease-spring',
+                'group inline-flex items-center transition-[box-shadow,background-color] duration-300 ease-spring',
                 variant === 'white'
                     ? 'bg-white text-neutral-900 shadow-(--shadow-card) hover:bg-neutral-100 hover:shadow-(--shadow-lift)'
                     : 'btn-bevel text-foreground',

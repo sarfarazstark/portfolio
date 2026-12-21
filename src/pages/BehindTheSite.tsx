@@ -12,7 +12,7 @@ function PageHeading({ title }: { title: string }) {
             <Link to="/" className="mb-3 inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-foreground">
                 <ArrowLeft size={14} /> Back to home
             </Link>
-            <h1 className="text-2xl font-medium tracking-tight">{title}</h1>
+            <h1 className="text-2xl leading-[1.25] tracking-[-0.01em]">{title}</h1>
         </header>
     )
 }

@@ -13,7 +13,7 @@ export default function NotFound() {
                 </div>
             </div>
             <div className="sheet-frame rotate-1 border-t border-dashed border-foreground/40 bg-background px-4 py-10">
-                <h1 className="text-xl font-medium">This page fell out.</h1>
+                <h1 className="text-xl leading-[1.3] tracking-[-0.01em]">This page fell out.</h1>
                 <p className="mt-2 text-sm text-muted-foreground">I couldn’t find the page you requested.</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-5 font-mono text-xs underline underline-offset-4">
                     <Link className="py-3" to="/">Back to home</Link>

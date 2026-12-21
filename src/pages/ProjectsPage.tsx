@@ -37,7 +37,7 @@ export default function ProjectsPage() {
                         <ArrowLeft className="size-3 transition-transform duration-300 ease-out-expo group-hover:-translate-x-0.5" />
                         Back to home
                     </button>
-                    <h1 className="text-[26px] font-medium tracking-[-0.02em]">
+                    <h1 className="text-[26px] leading-[1.2] tracking-[-0.015em]">
                         All projects
                     </h1>
                     <p className="mt-1.5 max-w-120 text-sm leading-relaxed text-muted-2">
@@ -69,7 +69,7 @@ export default function ProjectsPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="space-y-3 py-16 text-center"
                     >
-                        <p className="text-sm font-medium text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                             No projects found matching your criteria.
                         </p>
                         <button

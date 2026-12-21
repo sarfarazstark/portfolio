@@ -56,7 +56,7 @@ const Skills = ({ skills }: Pick<PortfolioData, 'skills'>) => {
                         key={category}
                         className="grid divide-y divide-border sm:grid-cols-[11rem_1fr] sm:divide-x sm:divide-y-0"
                     >
-                        <h3 className="flex items-center px-4 py-2 text-sm font-medium sm:px-6">
+                        <h3 className="flex items-center px-4 py-2 text-sm sm:px-6">
                             {category}
                         </h3>
                         <div className="flex flex-wrap gap-1.75 px-4 py-3 sm:px-6">

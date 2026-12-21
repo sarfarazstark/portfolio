@@ -34,7 +34,7 @@ const ProjectGrid = ({ projects }: { projects: Project[] }) => {
             <div className="hl flex justify-center px-4 py-5 sm:px-6">
                 <motion.button
                     onClick={() => navigate('/projects')}
-                    className="group inline-flex h-8.5 items-center gap-1.75 rounded-lg px-3.25 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:bg-surface-2 hover:text-foreground"
+                    className="group inline-flex h-8.5 items-center gap-1.75 rounded-lg px-3.25 text-xs text-muted-foreground transition-colors duration-200 hover:bg-surface-2 hover:text-foreground"
                 >
                     All projects
                     <ArrowRight className="size-3.5 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5" />

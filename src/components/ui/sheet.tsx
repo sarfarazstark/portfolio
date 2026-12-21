@@ -124,7 +124,7 @@ export function Chip({
     return (
         <span
             className={cn(
-                'group/chip relative inline-flex items-center gap-1.75 overflow-hidden rounded-lg bg-card px-2.75 py-1.25 text-xs font-medium text-muted-2 ring-1 ring-border-2 shadow-(--shadow-card)',
+                'group/chip relative inline-flex items-center gap-1.75 overflow-hidden rounded-lg bg-card px-2.75 py-1.25 text-xs text-muted-2 ring-1 ring-border-2 shadow-(--shadow-card)',
                 'transition-[transform,box-shadow] duration-300 ease-spring',
                 'hover:shadow-(--shadow-lift) hover:ring-border-hover',
                 className,
@@ -154,7 +154,7 @@ export function RowTitle({
 }) {
     return (
         <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-            <b className="text-base leading-snug font-medium">{title}</b>
+            <span className="text-base leading-snug">{title}</span>
             {meta && (
                 <span className="font-mono text-[11.5px] text-muted-foreground sm:whitespace-nowrap">
                     {meta}

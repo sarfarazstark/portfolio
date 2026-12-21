@@ -50,9 +50,9 @@ const Footer = ({ footer }: { footer: FooterType }) => {
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col items-center gap-5 px-4 py-14 text-center sm:px-6.5 sm:py-16"
                 >
-                    <h3 className="max-w-[26ch] text-[19px] leading-[1.45] font-normal text-white/65 sm:text-[21px]">
+                    <h3 className="max-w-[26ch] text-[19px] leading-[1.45] text-white/65 sm:text-[21px]">
                         If you are still here,{' '}
-                        <b className="font-medium text-white">say hello.</b>
+                        <b className="text-white">say hello.</b>
                     </h3>
                     {email && (
                         <RollPill

@@ -6,7 +6,7 @@ import type { Project } from '@/types/portfolio'
 import { cn } from '@/lib/utils'
 import { Chip } from '@/components/ui/sheet'
 
-const actionClass = 'btn-bevel group/link inline-flex items-center gap-1.25 rounded-lg py-1 pr-2 pl-2.5 text-xs font-normal text-foreground transition-shadow duration-300 ease-spring'
+const actionClass = 'btn-bevel group/link inline-flex items-center gap-1.25 rounded-lg py-1 pr-2 pl-2.5 text-xs text-foreground transition-shadow duration-300 ease-spring'
 
 /**
  * Split row: screenshot on one side, copy on the other. `flip` swaps the
@@ -54,7 +54,7 @@ const ProjectCard = ({
             )}
         >
             <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-                <h3 className="text-lg font-medium tracking-[-0.01em]">
+                <h3 className="text-lg tracking-[-0.01em]">
                     {project.title}
                 </h3>
             </div>

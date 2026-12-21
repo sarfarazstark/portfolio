@@ -49,10 +49,10 @@ const Activity = ({ activity }: { activity: ActivityData }) => {
                 <dl className="grid grid-cols-1 divide-y divide-border sm:grid-cols-5 sm:divide-x sm:divide-y-0">
                     {stats.map(([value, label]) => (
                         <div key={label} className="px-4 py-4 sm:px-5">
-                            <dd className="text-[19px] leading-tight font-medium tracking-tight">
+                            <dd className="text-[19px] leading-tight tracking-tight">
                                 {value}
                             </dd>
-                            <dt className="mt-1 text-[10.5px] font-medium tracking-wider text-muted-foreground uppercase">
+                            <dt className="mt-1 text-[10.5px] font-normal tracking-wider text-muted-foreground uppercase">
                                 {label}
                             </dt>
                         </div>
