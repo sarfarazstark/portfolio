@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom'
 import { useSeo } from '@/hooks/useSeo'
 import CheckIn, { LocalPath } from './motus/CheckIn'
 import { Allocation, Receipt } from './motus/Billing'
+import { Demo } from './motus/Demo'
+import { DemoRange } from './motus/DemoRange'
+import { useCountUp } from './motus/use-count-up'
 import './motus/controls.css'
 
 function Dashboard() {
@@ -20,22 +23,23 @@ const chapters = ['Overview', 'Design', 'Architecture', 'Performance', 'Attendan
 
 function ActivityQueries() {
     const [count, setCount] = useState(50)
+    const queries = useCountUp(count * 3)
     return (
-        <figure className="motus-demo text-sm tabular-nums">
+        <Demo label="Query count" className="text-sm tabular-nums">
             <label htmlFor="members" className="flex justify-between">Members on screen <span aria-hidden>{count}</span></label>
-            <input id="members" className="h-11 w-full cursor-pointer accent-blue-500" type="range" min={10} max={500} step={10} value={count} onChange={e => setCount(e.target.valueAsNumber)} />
+            <DemoRange id="members" min={10} max={500} step={10} value={count} onChange={setCount} />
             <output htmlFor="members" className="block space-y-3">
-                <span className="flex justify-between">Original <span>{count * 3} queries</span></span>
+                <span className="flex justify-between">Original <span>{Math.round(queries)} queries</span></span>
                 <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-foreground/10">
-                    <span className="block h-full bg-blue-600 dark:bg-blue-400" style={{ width: `${count / 5}%` }} />
+                    <span className="motus-bar block h-full bg-foreground/35" style={{ width: `${count / 5}%` }} />
                 </span>
                 <span className="flex justify-between">Batched <span className="text-emerald-700 dark:text-emerald-400">3 queries</span></span>
                 <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-foreground/10">
                     <span className="block h-full w-[0.2%] min-w-px bg-emerald-700 dark:bg-emerald-400" />
                 </span>
             </output>
-            <figcaption className="mt-4 text-xs leading-5 text-muted-3">Both bars use the same scale: 0 to 1,500 activity queries. These counts don’t measure load time.</figcaption>
-        </figure>
+            <figcaption className="text-xs leading-5 text-muted-3">Both bars use the same scale: 0 to 1,500 activity queries. These counts don’t measure load time.</figcaption>
+        </Demo>
     )
 }
 
@@ -104,7 +108,7 @@ function Chapter({ label, title, children, example, below }: {
         <section id={id} className={`grid -scroll-mt-12 items-start gap-6 border-b border-border px-3 py-5 sm:px-4 sm:py-6 ${example ? 'lg:grid-cols-2 lg:gap-x-8' : '[&_p]:max-w-[70ch]'}`}>
             <div className="min-w-0 space-y-4 text-[15px] leading-[1.75] text-pretty text-muted-2">
                 <p className="font-mono text-xs text-muted-3">{label}</p>
-                <h2 className="text-[26px] leading-tight tracking-[-0.04em] text-balance text-foreground sm:text-3xl">{title}</h2>
+                <h2 className="text-[26px] leading-[1.2] tracking-[-0.02em] text-balance text-foreground sm:text-3xl">{title}</h2>
                 {children}
             </div>
             {example}
@@ -131,7 +135,7 @@ export default function Motus() {
         path: '/projects/motus',
     })
     return (
-        <main id="top" className="mx-auto max-w-215 px-3 pt-3 pb-16 font-normal sm:pt-7">
+        <main id="top" className="mx-auto max-w-215 px-3 pt-3 pb-16 sm:pt-7">
             <article className="sheet-frame bg-background px-px">
                 <nav aria-label="Project links" className="flex justify-between border-b border-border px-3 py-1 text-sm sm:px-4">
                     <Link to="/projects" className="group inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">
@@ -142,8 +146,9 @@ export default function Motus() {
                 <header className="grid items-end gap-6 p-3 sm:p-4 lg:grid-cols-[1fr_15rem] lg:gap-8">
                     <div>
                         <p className="font-mono text-xs text-muted-3">Case study / Gym management</p>
-                        <h1 className="mt-4 flex items-center gap-3 text-5xl tracking-[-0.06em] sm:text-6xl"><img src="/images/motus.svg" alt="" className="size-12 sm:size-14" />Motus</h1>
-                        <p className="mt-4 max-w-xl text-lg leading-relaxed tracking-tight text-pretty text-muted-2 sm:text-xl">I built a desktop app for gym staff to check in members, collect fees and manage renewals, even when the internet goes down.</p>
+                        <h1 className="mt-4 flex items-center gap-3 text-5xl leading-[1.05] tracking-[-0.035em] sm:text-6xl"><img src="/images/motus.svg" alt="" className="size-12 sm:size-14" />Motus</h1>
+                        <p className="mt-4 max-w-xl text-lg leading-[1.5] tracking-[-0.015em] text-pretty text-muted-2 sm:text-xl">I built a desktop app for gym staff to check in members, collect fees and manage renewals, even when the internet goes down.</p>
+                        <p className="mt-4 font-mono text-xs text-muted-3">Electron · React · SQLite · TypeScript</p>
                     </div>
                     <dl className="space-y-2 text-sm [&_div]:flex [&_div]:justify-between [&_div]:gap-2 [&_dt]:text-muted-3">
                         <div><dt>Started</dt><dd>Feb 2026</dd></div>
@@ -207,7 +212,7 @@ const newPaidAmount = charge.paidAmount + applied;`}</Source>
                     <p>The fix was to sum the gross amounts directly and show net and tax separately. No payment records needed changing.</p>
                 </Chapter>
                 <Chapter label="Recovery" title="What if the desk computer fails?" example={
-                    <div className="motus-demo space-y-4 text-sm leading-6">
+                    <div className="motus-panel text-sm leading-6">
                         <ol className="list-decimal space-y-2 pl-5 marker:text-muted-3">
                             <li>Copy the live database.</li>
                             <li>Verify the copy, then encrypt it.</li>

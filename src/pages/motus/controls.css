@@ -1,44 +1,200 @@
-.motus-demo {
-    padding: clamp(1rem, 2vw, 1.5rem);
+/*
+ * Interactive figures in the case study. They borrow the sheet's surface,
+ * hairline ring and bevel so a demo reads as part of the page rather than an
+ * embed with its own design language.
+ */
+
+.motus-demo,
+.motus-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(0.875rem, 1.6vw, 1.25rem);
     background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: 0.75rem;
+    box-shadow:
+        inset 0 0 0 1px var(--border),
+        var(--shadow-card);
+}
+
+.motus-demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.motus-demo-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-4);
+}
+
+/* Solid inverted chip — the same fill the dock uses for its active item. */
+.motus-demo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem 0.1875rem 0.4375rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    box-shadow: var(--shadow-card);
+    transition:
+        transform 300ms var(--ease-spring),
+        box-shadow 300ms var(--ease-spring);
+}
+
+.motus-demo:hover .motus-demo-tag {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lift);
+}
+
+.motus-demo-tag::before {
+    content: '';
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .motus-demo-tag::before {
+        animation: motus-live 2.4s ease-in-out infinite;
+    }
+}
+
+@keyframes motus-live {
+    0%,
+    100% {
+        opacity: 0.35;
+        scale: 0.75;
+    }
+    50% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* Bars grow to their new width instead of jumping. */
+.motus-bar {
+    transition: width 420ms var(--ease-out-expo);
+}
+
+/* Text that changes in place fades up instead of snapping. */
+.motus-swap {
+    animation: motus-swap 260ms var(--ease-out-expo) both;
+}
+
+@keyframes motus-swap {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+}
+
+/* Buttons: the sheet's bevel, at control size. */
+.motus-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    touch-action: manipulation;
+    box-shadow:
+        var(--bevel-inset),
+        0 0 0 1px var(--bevel-ring),
+        var(--bevel-depth);
+    transition:
+        background-color 140ms ease-out,
+        box-shadow 300ms var(--ease-spring),
+        scale 140ms ease-out;
+}
+
+.motus-btn:hover {
+    background: var(--background);
+    box-shadow:
+        var(--bevel-inset-hover),
+        0 0 0 1px var(--bevel-ring),
+        var(--bevel-depth-hover);
+}
+
+.motus-btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.motus-btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.motus-btn-primary:hover {
+    background: color-mix(in srgb, var(--primary) 88%, var(--background));
+}
+
+.motus-btn-ghost {
+    background: transparent;
+    color: var(--muted-3);
+    box-shadow: none;
+}
+
+.motus-btn-ghost:hover {
+    background: color-mix(in srgb, var(--foreground) 6%, transparent);
+    color: var(--foreground);
+    box-shadow: none;
 }
 
 .motus-options {
     display: flex;
-    padding: 4px;
-    border-radius: 12px;
-    background: color-mix(in srgb, currentColor 6%, transparent);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .motus-options button {
     flex: 1;
-    min-height: 44px;
-    border-radius: 8px;
+    min-height: 2.75rem;
+    border-radius: 0.4375rem;
+    font-size: 0.8125rem;
     color: var(--muted-3);
+    transition:
+        background-color 140ms ease-out,
+        color 140ms ease-out,
+        box-shadow 200ms ease-out;
 }
 
 .motus-options button[aria-pressed='true'] {
-    background: var(--background);
+    background: var(--card);
     color: var(--foreground);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 5%);
-}
-
-.motus-demo button {
-    touch-action: manipulation;
-    transition: background-color 140ms ease-out, color 140ms ease-out, scale 140ms ease-out;
+    box-shadow:
+        inset 0 0 0 1px var(--border-2),
+        var(--shadow-card);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .motus-options button[aria-pressed='false']:hover {
         color: var(--foreground);
-        background: color-mix(in srgb, var(--background) 50%, transparent);
+        background: color-mix(in srgb, var(--card) 55%, transparent);
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .motus-demo button:enabled:active {
+    .motus-btn:enabled:active,
+    .motus-options button:active {
         scale: 0.97;
         transition-duration: 80ms;
     }
@@ -60,8 +216,12 @@
 @media (forced-colors: none) {
     .motus-demo input[type='range'] {
         appearance: none;
-        background: linear-gradient(currentColor, currentColor) left center no-repeat,
-            linear-gradient(var(--border), var(--border)) center / 100% 5px no-repeat;
+        background:
+            linear-gradient(currentColor, currentColor) left center no-repeat,
+            linear-gradient(var(--border), var(--border)) center no-repeat;
+        background-size:
+            var(--fill, 0%) 5px,
+            100% 5px;
     }
 
     .motus-demo input::-webkit-slider-thumb {
@@ -70,7 +230,9 @@
         height: 17px;
         border-radius: 50%;
         background: var(--background);
-        box-shadow: 0 0 0 1px var(--foreground), 0 2px 4px rgb(0 0 0 / 15%);
+        box-shadow:
+            0 0 0 1px var(--foreground),
+            0 2px 4px rgb(0 0 0 / 15%);
     }
 
     .motus-demo input::-moz-range-thumb {
@@ -95,7 +257,10 @@
             overflow: clip;
             height: 0;
             opacity: 0;
-            transition: height 200ms ease-out, opacity 150ms ease-out, content-visibility 200ms allow-discrete;
+            transition:
+                height 200ms ease-out,
+                opacity 150ms ease-out,
+                content-visibility 200ms allow-discrete;
         }
 
         .motus-source[open]::details-content {
