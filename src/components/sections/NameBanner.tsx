@@ -75,6 +75,16 @@ const NameBanner = () => {
      * after the font loads, since its metrics are what make the ink short.
      */
     useEffect(() => {
+        const el = host.current
+        if (!el) return
+        /*
+         * Written here, not through dangerouslySetInnerHTML: React re-applies
+         * that on every re-render, which replaces the <svg> and throws away
+         * the word-spacing and centring transform measured below. A theme
+         * switch re-renders the whole sheet, so the banner lost both and the
+         * block glyphs fell off their grid.
+         */
+        el.innerHTML = svg
         let live = true
         const centre = () => {
             const el = host.current?.querySelector<SVGGElement>('svg > g')
@@ -148,7 +158,6 @@ const NameBanner = () => {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="mx-auto block w-full [&>svg]:h-auto [&>svg]:w-full"
-                dangerouslySetInnerHTML={{ __html: svg }}
             />
         </section>
     )
