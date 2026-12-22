@@ -29,7 +29,7 @@ export function ExpandRow({
                 type="button"
                 onClick={onToggle}
                 aria-expanded={expanded}
-                className="group flex w-full items-start gap-3.5 px-4 py-4.5 text-left transition-colors duration-300 ease-out-expo hover:bg-surface-2/70 sm:px-6"
+                className="group flex w-full items-start gap-3.5 px-4 py-4.5 text-left transition-colors duration-300 ease-out-expo sm:px-6"
             >
                 {header}
                 <Chevron expanded={expanded} />
@@ -72,7 +72,7 @@ function Chevron({
             strokeLinejoin="round"
             aria-hidden="true"
             className={cn(
-                'mt-1 size-3.5 shrink-0 text-muted-4 transition-[transform,color] duration-500 ease-out-expo group-hover:text-muted-2',
+                'mt-1 size-3.5 shrink-0 text-muted-4 transition-[rotate,color] duration-500 ease-out-expo group-hover:text-muted-2',
                 expanded && 'rotate-180',
                 className,
             )}

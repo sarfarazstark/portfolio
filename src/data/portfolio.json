@@ -23,7 +23,8 @@
             "role": "Web Development Intern",
             "period": "Aug 2024 - Dec 2024",
             "description": "Created a Online Book Store Project. Worked with HTML, CSS, JavaScript, PHP, MySQL, and Bootstrap to design and build the platform.",
-            "logo": "/euphoria_genx_logo.webp"
+            "logo": "/euphoria_genx_logo.webp",
+            "certificate": "/images/1775304880127.jpg"
         },
         {
             "id": "3",
@@ -31,7 +32,8 @@
             "role": "Web Developer",
             "period": "Oct 2023 - Sep 2024",
             "description": "Designed and launched the official club website as a central hub for event details and resources. Developed internal automation tools to manage event registrations, significantly reducing manual data entry for the core team.",
-            "logo": "/dscmakaut_logo.webp"
+            "logo": "/dscmakaut_logo.webp",
+            "certificate": "/images/1723362693980.jpg"
         }
     ],
     "education": [

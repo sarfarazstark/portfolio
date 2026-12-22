@@ -14,6 +14,7 @@ export interface Experience {
     period: string
     description: string
     logo: string
+    certificate?: string
 }
 
 export interface Education {
@@ -59,7 +60,8 @@ export interface PortfolioData {
     profile: Profile
     about: string
     experience: Experience[]
-    education: Education[]
+    education: Education[]
+
     skills: Record<string, Skill[]>
     projects: Project[]
     footer: Footer
