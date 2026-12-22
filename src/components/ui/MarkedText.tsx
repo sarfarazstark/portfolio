@@ -55,9 +55,9 @@ const INKS = [
     '#0e65f4',
     '#0b7f59',
     '#7943f5',
-    '#9b6406',
+    '#c2410c',
     '#d51674',
-    '#047a8f',
+    '#0e7490',
 ]
 
 /** :name:word for an icon from ICONS and the word it marks; anything else stays literal text. */
@@ -88,7 +88,7 @@ function InlineChip({ Icon, color, label }: { Icon: KubaiIconComponent; color: s
     const ink = oppositeInk(color)
     return (
         <span
-            className="mx-0.5 inline-flex items-center gap-1 rounded-full py-1 pr-2 pl-1.5 align-middle text-[13px] leading-none transition-[filter] duration-200 hover:brightness-95"
+            className="mx-0.5 inline-flex items-center gap-1 rounded-full py-1 pr-2 pl-1.5 align-middle text-[13px] leading-none transition-[filter,box-shadow] duration-200 hover:brightness-90 hover:shadow-(--shadow-lift)"
             style={{ background: color, color: ink }}
             onMouseEnter={() => setLifted(true)}
             onMouseLeave={() => setLifted(false)}
