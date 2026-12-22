@@ -48,41 +48,68 @@ const ICONS: Record<string, KubaiIconComponent> = {
 }
 
 /**
- * Mid-tone accents: each one holds up on the white sheet and on the dark one,
- * so a single list serves both themes.
+ * Deep accents: white clears WCAG AA (4.5:1) on every one, on the white sheet
+ * and on the dark one, so a single list serves both themes.
  */
 const INKS = [
-    '#3b82f6',
-    '#10b981',
-    '#8b5cf6',
-    '#f59e0b',
-    '#ec4899',
-    '#06b6d4',
+    '#0e65f4',
+    '#0b7f59',
+    '#7943f5',
+    '#9b6406',
+    '#d51674',
+    '#047a8f',
 ]
 
-/** :name: for an icon from ICONS; anything else stays literal text. */
-const MARKER = /:([a-z][a-z-]*):/g
+/** :name:word for an icon from ICONS and the word it marks; anything else stays literal text. */
+const MARKER = /:([a-z][a-z-]*):([^\s,.;:]+)/g
 
-function InlineIcon({ Icon, color }: { Icon: KubaiIconComponent; color: string }) {
+/**
+ * White or near-black, whichever clears WCAG AA (4.5:1) on the ink. The
+ * mid-tone accents are too light for white, so most chips take black.
+ */
+function oppositeInk(hex: string) {
+    const n = parseInt(hex.slice(1), 16)
+    const channel = (v: number) => {
+        const s = v / 255
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    }
+    const luma =
+        0.2126 * channel((n >> 16) & 255) +
+        0.7152 * channel((n >> 8) & 255) +
+        0.0722 * channel(n & 255)
+    return 1.05 / (luma + 0.05) >= 4.5 ? '#ffffff' : '#0a0a0a'
+}
+
+function InlineChip({ Icon, color, label }: { Icon: KubaiIconComponent; color: string; label: string }) {
     const [hover, setHover] = useState<boolean>()
+    const [lifted, setLifted] = useState(false)
     const timer = useRef<number | undefined>(undefined)
     useEffect(() => () => window.clearTimeout(timer.current), [])
+    const ink = oppositeInk(color)
     return (
-        <Icon
-            size={22}
-            color={color}
-            aria-hidden="true"
-            focusable="false"
-            hover={hover}
-            onMouseDown={event => event.preventDefault()}
-            onClick={() => {
-                window.clearTimeout(timer.current)
-                setHover(false)
-                requestAnimationFrame(() => setHover(true))
-                timer.current = window.setTimeout(() => setHover(false), 700)
-            }}
-            className="mx-0.5 inline-block -translate-y-px align-middle focus:outline-none"
-        />
+        <span
+            className="mx-0.5 inline-flex items-center gap-1 rounded-full py-1 pr-2 pl-1.5 align-middle text-[13px] leading-none transition-[filter] duration-200 hover:brightness-95"
+            style={{ background: color, color: ink }}
+            onMouseEnter={() => setLifted(true)}
+            onMouseLeave={() => setLifted(false)}
+        >
+            <Icon
+                size={14}
+                color={ink}
+                aria-hidden="true"
+                focusable="false"
+                hover={hover || lifted}
+                onMouseDown={event => event.preventDefault()}
+                onClick={() => {
+                    window.clearTimeout(timer.current)
+                    setHover(false)
+                    requestAnimationFrame(() => setHover(true))
+                    timer.current = window.setTimeout(() => setHover(false), 700)
+                }}
+                className="focus:outline-none"
+            />
+            {label}
+        </span>
     )
 }
 
@@ -100,7 +127,14 @@ export function MarkedText({ text }: { text: string }) {
         const at = match.index ?? 0
         if (!Icon) continue
         if (at > last) parts.push(text.slice(last, at))
-        parts.push(<InlineIcon key={at} Icon={Icon} color={INKS[ink++ % INKS.length]} />)
+        parts.push(
+            <InlineChip
+                key={at}
+                Icon={Icon}
+                color={INKS[ink++ % INKS.length]}
+                label={match[2]}
+            />,
+        )
         last = at + match[0].length
     }
     if (last < text.length) parts.push(text.slice(last))
