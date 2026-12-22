@@ -7,14 +7,11 @@ import {
     Code,
     FolderOpen,
     Mail,
-    VolumeX,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTheme } from '@/hooks/useTheme'
 import { useSound } from '@/hooks/use-sound'
-import { useSoundSettings } from '@/hooks/useSoundSettings'
 import { click001Sound } from '@/lib/click-001'
-import { toggle001Sound } from '@/lib/toggle-001'
 import { cn } from '@/lib/utils'
 import { useWebHaptics } from 'web-haptics/react'
 import { GlassEffect, GlassFilter } from '@/components/ui/liquid-glass'
@@ -48,11 +45,6 @@ export default function Dock() {
     const current = focus >= 0 ? focus : hover
     const { trigger } = useWebHaptics()
     const [play] = useSound(click001Sound, { interrupt: true })
-
-    const soundEnabled = useSoundSettings((s) => s.soundEnabled)
-    const toggleSound = useSoundSettings((s) => s.toggleSound)
-
-    const [playToggle] = useSound(toggle001Sound, { interrupt: true })
 
     useEffect(() => {
         const handleScroll = () => {
@@ -129,6 +121,9 @@ export default function Dock() {
         )
     }
 
+    const themeDistance = hover < 0 || reduce ? Infinity : Math.abs(hover - 6)
+    const themeZoom = themeDistance === 0 ? 1 : themeDistance === 1 ? 0.35 : 0
+
     return (
         <>
         <button
@@ -137,7 +132,7 @@ export default function Dock() {
             title={inspect ? 'Exit inspect mode' : 'Inspect page'}
             aria-pressed={inspect}
             onClick={() => {
-                playToggle()
+                play()
                 setInspect(!inspect)
             }}
             className="fixed top-[calc(1rem+env(safe-area-inset-top))] right-4 z-50 grid size-11 place-items-center rounded-full bg-background/90 text-foreground shadow-md ring-1 ring-border backdrop-blur-md aria-pressed:bg-blue-700 aria-pressed:text-white sm:right-6 lg:top-auto lg:right-auto lg:bottom-[calc(2.25rem+env(safe-area-inset-bottom))] lg:left-[calc(50%+15.25rem)]"
@@ -182,7 +177,7 @@ export default function Dock() {
         >
             <GlassFilter />
             <GlassEffect className="w-full rounded-full">
-            <div className="grid w-full grid-cols-8 items-center rounded-full p-2 sm:p-3">
+            <div className="grid w-full grid-cols-7 items-center rounded-full p-2 sm:p-3">
             {SECTIONS.map(({ icon: Icon, href, label }, i) => {
                 const active = activeSection === href.slice(1)
                 const distance =
@@ -225,65 +220,36 @@ export default function Dock() {
                     </motion.a>
                 )
             })}
-            <div className="col-span-2 grid grid-cols-2 rounded-full bg-button/60 text-foreground ring-1 ring-border-2">
-                <motion.button
-                    type="button"
-                    {...interaction(6, 'Sound')}
-                    aria-pressed={soundEnabled}
-                    onClick={() => {
-                        if (soundEnabled) playToggle()
-                        toggleSound()
+            <div className={target}>
+                <motion.div
+                    animate={{
+                        scale: 1 + themeZoom * 0.22,
+                        y: -7 * themeZoom,
                     }}
+                    transition={reduce ? { duration: 0 } : spring}
+                    className="grid aspect-square w-[82%] max-w-10 place-items-center"
                 >
-                    {soundEnabled ? (
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M11 4 6 9H2v6h4l5 5Z" />
-                            {['M15 9q3 3 0 6', 'M18 5q7 7 0 14'].map((d, i) => (
-                                <motion.path
-                                    key={d}
-                                    d={d}
-                                    initial={reduce ? false : { pathLength: 0 }}
-                                    animate={{ pathLength: 1 }}
-                                    transition={{
-                                        duration: 0.18,
-                                        delay: i * 0.09,
-                                    }}
-                                />
-                            ))}
-                        </svg>
-                    ) : (
-                        <VolumeX size={18} />
-                    )}
-                    {tooltip(6, soundEnabled ? 'Mute sound' : 'Unmute sound')}
-                </motion.button>
-                <SunMoonThemeToggle
-                    theme={theme}
-                    syncDocument={false}
-                    size={40}
-                    className="justify-self-center"
-                    onPointerEnter={(e) => {
-                        if (e.pointerType === 'mouse') setHover(7)
-                    }}
-                    onFocus={(e) => {
-                        if (e.currentTarget.matches(':focus-visible')) setFocus(7)
-                    }}
-                    onBlur={() => setFocus(-1)}
-                    onClick={(event) => {
-                        playToggle()
-                        toggleTheme(event.currentTarget)
-                    }}
-                />
-                {tooltip(7, 'Theme')}
+                    <SunMoonThemeToggle
+                        theme={theme}
+                        syncDocument={false}
+                        size={40}
+                        sky={false}
+                        className="border-0 bg-button/60 ring-1 ring-border-2"
+                        onPointerEnter={(e) => {
+                            if (e.pointerType === 'mouse') setHover(6)
+                        }}
+                        onFocus={(e) => {
+                            if (e.currentTarget.matches(':focus-visible'))
+                                setFocus(6)
+                        }}
+                        onBlur={() => setFocus(-1)}
+                        onClick={(event) => {
+                            play()
+                            toggleTheme(event.currentTarget)
+                        }}
+                    />
+                </motion.div>
+                {tooltip(6, 'Theme')}
             </div>
             </div>
             </GlassEffect>

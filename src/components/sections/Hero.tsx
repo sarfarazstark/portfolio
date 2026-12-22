@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Download } from 'lucide-react'
 import { Ascii } from 'ascii.rest/react'
 import type { Profile } from '@/types/portfolio'
+import { SoundToggle } from '@/components/ui/sound-toggle'
 
 const Hero = ({ profile }: { profile: Profile }) => {
     const [portrait, setPortrait] = useState(0)
@@ -31,14 +32,17 @@ const Hero = ({ profile }: { profile: Profile }) => {
             </motion.button>
 
             <div className="min-w-0 flex-1">
-                <motion.h1
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-[28px] leading-[1.15] tracking-[-0.015em] max-sm:text-center"
-                >
-                    {profile.name}
-                </motion.h1>
+                <div className="flex items-center gap-2 max-sm:justify-center">
+                    <motion.h1
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        className="text-[28px] leading-[1.15] tracking-[-0.015em]"
+                    >
+                        {profile.name}
+                    </motion.h1>
+                    <SoundToggle />
+                </div>
 
                 <motion.div
                     initial={{ opacity: 0, y: 12 }}
