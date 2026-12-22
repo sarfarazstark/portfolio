@@ -7,8 +7,6 @@ import {
     Code,
     FolderOpen,
     Mail,
-    Sun,
-    Moon,
     VolumeX,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -20,6 +18,7 @@ import { toggle001Sound } from '@/lib/toggle-001'
 import { cn } from '@/lib/utils'
 import { useWebHaptics } from 'web-haptics/react'
 import { GlassEffect, GlassFilter } from '@/components/ui/liquid-glass'
+import { SunMoonThemeToggle } from '@/components/ui/sun-moon-theme-toggle'
 
 const spring = { type: 'spring', stiffness: 430, damping: 29 } as const
 const target =
@@ -130,7 +129,6 @@ export default function Dock() {
         )
     }
 
-    const dark = theme === 'dark'
     return (
         <>
         <button
@@ -268,32 +266,24 @@ export default function Dock() {
                     )}
                     {tooltip(6, soundEnabled ? 'Mute sound' : 'Unmute sound')}
                 </motion.button>
-                <motion.button
-                    type="button"
-                    {...interaction(7, 'Dark mode')}
-                    aria-pressed={dark}
+                <SunMoonThemeToggle
+                    theme={theme}
+                    syncDocument={false}
+                    size={40}
+                    className="justify-self-center"
+                    onPointerEnter={(e) => {
+                        if (e.pointerType === 'mouse') setHover(7)
+                    }}
+                    onFocus={(e) => {
+                        if (e.currentTarget.matches(':focus-visible')) setFocus(7)
+                    }}
+                    onBlur={() => setFocus(-1)}
                     onClick={(event) => {
                         playToggle()
                         toggleTheme(event.currentTarget)
                     }}
-                >
-                    <span className="absolute left-0 h-5 w-px bg-border" />
-                    <Sun
-                        size={18}
-                        className={cn(
-                            'absolute transition-all duration-300',
-                            !dark && '-rotate-90 scale-50 opacity-0',
-                        )}
-                    />
-                    <Moon
-                        size={18}
-                        className={cn(
-                            'absolute transition-all duration-300',
-                            dark && 'rotate-90 scale-50 opacity-0',
-                        )}
-                    />
-                    {tooltip(7, 'Theme')}
-                </motion.button>
+                />
+                {tooltip(7, 'Theme')}
             </div>
             </div>
             </GlassEffect>
