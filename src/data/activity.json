@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-30T10:47:38.827Z",
+ "generated": "2026-12-31T10:58:52.166Z",
  "github": {
   "user": "sarfarazstark",
   "total": 2295,
   "merged": 104,
-  "currentStreak": 2,
+  "currentStreak": 0,
   "longestStreak": 25,
   "bestDay": {
    "date": "2026-11-05",
@@ -23,8 +23,8 @@
    },
    {
     "d": "2025-12-30",
-    "c": 12,
-    "l": 3
+    "c": 0,
+    "l": 0
    },
    {
     "d": "2025-12-31",
@@ -1850,18 +1850,19 @@
     "d": "2026-12-30",
     "c": 0,
     "l": 0
+   },
+   {
+    "d": "2026-12-31",
+    "c": 0,
+    "l": 0
    }
   ]
  },
  "gitlab": {
   "host": "https://gitlab.com",
   "user": "sarfarazalam.aof",
-  "total": 751,
+  "total": 739,
   "days": [
-   {
-    "d": "2025-12-30",
-    "c": 12
-   },
    {
     "d": "2025-12-31",
     "c": 1
